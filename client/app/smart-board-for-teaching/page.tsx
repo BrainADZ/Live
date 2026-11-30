@@ -8,6 +8,8 @@ import SmartBoardStats from "./SmartBoardStats";
 import ContactEnquiryPopup from "@/components/ContactEnquiryPopup";
 import SmartBoardProducts from "./SmartBoardProducts";
 import layout from "./SmartBoardLayout.module.css";
+import ProductSectionNav from "@/components/ProductSectionNav";
+import { BookOpenText, Presentation, ListChecks, CirclePlay, Calculator, Clapperboard } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Smart Board for Teaching | BrainADZ Live",
@@ -27,6 +29,24 @@ const reasons = [
   { title: "Touch-Based Interaction", description: "Make digital content easier to navigate and interact with.", icon: "/signage-products/smart-classrooms.svg" },
   { title: "Requirement-Based Selection", description: "Explore suitable display configurations based on your needs.", icon: "/signage-products/requirement-based-setup.svg" },
   { title: "Multiple Applications", description: "Support teaching, training, meetings and presentations.", icon: "/signage-products/education-training-spaces.svg" },
+];
+
+const aiFeatures = [
+  { title: "AI-crafted lesson plans", description: "Plan sessions and generate structured lessons in minutes.", icon: BookOpenText },
+  { title: "Generate PPTs with AI", description: "Turn a topic into a presentation without building slides from scratch.", icon: Presentation },
+  { title: "AI quizzes and homework", description: "Create quizzes and homework for your class in a few taps.", icon: ListChecks },
+  { title: "Video and topic summaries", description: "Get short summaries to revise the key points of a lesson.", icon: CirclePlay },
+  { title: "Solve maths with AI", description: "Work through equations step by step, right on the board.", icon: Calculator },
+  { title: "Ad-free video player", description: "Play educational videos in class without ads or distractions.", icon: Clapperboard },
+];
+
+const sectionLinks = [
+  { label: "About Us", href: "#about-us" },
+  { label: "Our Solutions & Applications", href: "#solutions" },
+  { label: "Product in Action", href: "#product-video" },
+  { label: "Explore Products", href: "#explore-products" },
+  { label: "Contact Us", href: "#talk-to-experts" },
+  { label: "FAQs", href: "#faqs" },
 ];
 
 const faqs = [
@@ -59,17 +79,10 @@ const faqs = [
 export default function Page() {
   return (
     <main className="bg-white text-[#17243b]">
-      <header className="relative z-10 border-b border-slate-200 bg-white">
-        <div className={`${layout.container} flex items-center justify-between py-3`}>
-          <img src="/logos/logo--22.png" alt="BrainADZ Live" width={160} height={104} className="h-12 w-auto sm:h-14" />
-          <a href="#hero-enquiry" className="rounded-full bg-[#193175] px-5 py-3 text-sm font-semibold text-white">
-            Contact Us
-          </a>
-        </div>
-      </header>
+      <ProductSectionNav items={sectionLinks} quoteHref="#hero-enquiry" />
 
       {/* 1. Hero */}
-      <section className="relative isolate overflow-hidden py-14 md:py-20">
+      <section id="home" className="relative isolate overflow-hidden py-14 md:py-20">
         <SmartBoardHeroCarousel />
         <div className={`${layout.container} relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16`}>
           <div className="text-white">
@@ -89,9 +102,9 @@ export default function Page() {
       </section>
 
       {/* 2. About us */}
-      <section className={`${layout.container} grid items-center gap-10 py-20 lg:grid-cols-2 lg:gap-16`}>
+      <section id="about-us" className={`${layout.container} grid items-center gap-10 py-20 lg:grid-cols-2 lg:gap-16`}>
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#31569c]">About Us</p>
+          <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">About Us</p></div>
           <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-5xl">Making Digital Communication More Interactive</h2>
           <p className="mt-6 leading-8 text-slate-600">
             BrainADZ Live provides digital display solutions designed to improve the way people communicate, present and share information.
@@ -110,10 +123,10 @@ export default function Page() {
       </section>
 
       {/* 3. Statistics */}
-      <SmartBoardStats />
+      <div id="numbers-that-matter"><SmartBoardStats /></div>
 
       {/* 4. Product video */}
-      <section className={`${layout.container} py-20`}>
+      <section id="product-video" className={`${layout.container} py-20`}>
         <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">See the smart board in action</p></div>
         <h2 className="max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">
           See How an Interactive Smart Board Changes the Learning Experience
@@ -130,11 +143,44 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 5. Products */}
+      {/* 5. AI teaching tools */}
+      <section id="ai-teaching-tools" className="bg-white py-16 md:py-20">
+        <div className={layout.container}>
+          <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">AI Teaching Tools</p></div>
+          <h2 className="max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">Smarter teaching, simplified by AI</h2>
+          <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
+            Spend less time preparing and more time teaching. Plan lessons, build presentations and create quizzes from the same smart board you teach on.
+          </p>
+          <a href="#hero-enquiry" className="mt-8 inline-flex rounded-full bg-[#ed2027] px-7 py-3.5 font-semibold text-white transition-colors hover:bg-[#c91921]">
+            Get a Free Quote
+          </a>
+          <p className="mt-4 text-sm text-slate-500">Available AI features may vary by model and software version.</p>
+
+          <div className="mt-9 overflow-hidden rounded-3xl border border-[#2c426c] bg-[#14264a] p-5 text-white shadow-[0_18px_45px_rgba(20,38,74,0.18)] md:p-8">
+            <div className="flex items-center gap-3 text-sm text-[#c9d8f5]"><span className="h-2.5 w-2.5 rounded-full bg-[#ed2027]" />AI teaching tools</div>
+            <div className="mt-5 grid md:grid-cols-2">
+              {aiFeatures.map((feature) => {
+                const Icon = feature.icon;
+                return (
+                  <article key={feature.title} className="flex gap-4 border-t border-white/15 px-2 py-6 first:border-t-0 md:px-5 md:[&:nth-child(2)]:border-t-0 md:[&:nth-child(odd)]:border-r md:[&:nth-child(odd)]:border-white/15">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#ff6870]"><Icon size={23} strokeWidth={1.8} aria-hidden="true" /></span>
+                    <div>
+                      <h3 className="text-lg font-semibold leading-snug">{feature.title}</h3>
+                      <p className="mt-2 text-sm leading-6 text-[#c9d8f5]">{feature.description}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Products */}
       <SmartBoardProducts />
 
       {/* 6. Clients and experts */}
-      <ProductClientCarousel heading="Trusted by Businesses and Institutions" contentClassName={layout.container} landingPage />
+      <div id="trusted-partnerships"><ProductClientCarousel heading="Trusted by Businesses and Institutions" contentClassName={layout.container} landingPage /></div>
       <section id="talk-to-experts" className="scroll-mt-20 bg-[#193175] py-12 text-white md:py-14">
         <div className={layout.container}>
           <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#b9ccff]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#b9ccff]">Our team is here to help</p></div>
@@ -161,7 +207,7 @@ export default function Page() {
       </section>
 
       {/* 6. Solutions */}
-      <section className={`${layout.container} py-20`}>
+      <section id="solutions" className={`${layout.container} py-20`}>
         <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">Where smart boards work</p></div>
         <h2 className="text-3xl font-semibold leading-tight md:text-5xl">Our Solutions and Applications</h2>
         <div className="mt-9 grid gap-5 sm:grid-cols-2">
@@ -178,7 +224,7 @@ export default function Page() {
       </section>
 
       {/* 7. Why choose us */}
-      <section className="bg-white py-20 text-[#161616]">
+      <section id="why-choose-us" className="bg-white py-20 text-[#161616]">
         <div className={layout.container}>
           <div className="mb-10">
             <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">Why Choose BrainADZ Live</p></div>
@@ -211,7 +257,7 @@ export default function Page() {
       </section>
 
       {/* 8. FAQs and lower form */}
-      <section className={`${layout.container} grid gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr]`}>
+      <section id="faqs" className={`${layout.container} grid gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr]`}>
         <div>
           <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">Common questions</p></div>
           <h2 className="text-3xl font-semibold leading-tight md:text-5xl">Frequently Asked Questions</h2>
@@ -234,7 +280,7 @@ export default function Page() {
       </section>
 
       {/* 9. Presence */}
-      <footer aria-label="Our presence" className="bg-white text-[#111]">
+      <footer id="our-global-presence" aria-label="Our presence" className="bg-white text-[#111]">
         <ERPLocations contentClassName={layout.container} landingPage />
       </footer>
     </main>
