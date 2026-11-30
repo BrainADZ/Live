@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import ProductEnquiryForm from "@/components/ProductEnquiryForm";
-import layout from "@/app/smart-board-for-teaching/SmartBoardLayout.module.css";
+import layout from "@/app/smart-board-for-teaching-landing/SmartBoardLayout.module.css";
 
 export type KioskVariant = {
   name: string;

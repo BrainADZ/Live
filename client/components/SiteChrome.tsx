@@ -18,6 +18,8 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
     pathname === "/crm-landing" ||
     pathname === "/smart-board-for-teaching" ||
     pathname === "/smart-board-for-teaching/thank-you" ||
+    pathname === "/smart-board-for-teaching-landing" ||
+    pathname === "/smart-board-for-teaching-landing/thank-you" ||
     pathname === "/d-model-floor-mount-digital-kiosk-landing" ||
     pathname === "/d-model-floor-mount-digital-kiosk-landing/thank-you" ||
     pathname === "/self-ordering-kiosk-landing" ||

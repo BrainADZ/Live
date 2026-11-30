@@ -20,6 +20,7 @@ const routes = [
   "/return-policy",
   "/demos",
   "/smart-erp",
+  "/smart-board-for-teaching-landing",
   "/digital-signage-products",
   "/digital-signage-products/a-frame-digital-standee",
   "/digital-signage-products/d-model-floor-mount-digital-kiosk",

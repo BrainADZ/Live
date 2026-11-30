@@ -3,9 +3,9 @@ import ProductEnquiryForm from "@/components/ProductEnquiryForm";
 import KioskProducts, { type KioskVariant } from "@/components/KioskProducts";
 import ContactEnquiryPopup from "@/components/ContactEnquiryPopup";
 import ProductClientCarousel from "@/components/ProductClientCarousel";
-import SmartBoardStats from "@/app/smart-board-for-teaching/SmartBoardStats";
+import SmartBoardStats from "@/app/smart-board-for-teaching-landing/SmartBoardStats";
 import ERPLocations from "@/app/erp-landing/ERPLocations";
-import layout from "@/app/smart-board-for-teaching/SmartBoardLayout.module.css";
+import layout from "@/app/smart-board-for-teaching-landing/SmartBoardLayout.module.css";
 import ProductSectionNav from "@/components/ProductSectionNav";
 
 type Props = { title: string; description: string; image: string; heroImage: string; thankYouHref: string; applications: string[]; features: string[]; details: string[][]; variants: KioskVariant[] };

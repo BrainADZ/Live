@@ -14,7 +14,7 @@ import { BookOpenText, Presentation, ListChecks, CirclePlay, Calculator, Clapper
 export const metadata: Metadata = {
   title: "Smart Board for Teaching | BrainADZ Live",
   description: "Interactive smart boards for classrooms, meeting spaces and smarter collaboration.",
-  alternates: { canonical: "/smart-board-for-teaching" },
+  alternates: { canonical: "/smart-board-for-teaching-landing" },
 };
 
 const solutions = [
@@ -118,7 +118,7 @@ export default function Page() {
           <SmartBoardAboutPopup />
         </div>
         <div className="overflow-hidden rounded-3xl bg-[#eef3fb]">
-          <img src="/overview/Teaching-Panel.webp" alt="Interactive teaching display in a learning space" loading="lazy" className="h-full w-full object-cover" />
+          <img src="/team/team.webp" alt="Interactive teaching display in a learning space" loading="lazy" className="h-full w-full object-cover" />
         </div>
       </section>
 

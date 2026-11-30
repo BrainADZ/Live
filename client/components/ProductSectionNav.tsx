@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import layout from "@/app/smart-board-for-teaching/SmartBoardLayout.module.css";
+import layout from "@/app/smart-board-for-teaching-landing/SmartBoardLayout.module.css";
 
 type NavItem = { label: string; href: string };
 

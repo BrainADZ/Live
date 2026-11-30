@@ -32,7 +32,7 @@ export default function SmartBoardEnquiryForm({ heading, subtext, buttonText, id
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Enquiry submit nahi ho payi. Dobara try karein.");
-      window.location.assign("/smart-board-for-teaching/thank-you");
+      window.location.assign("/smart-board-for-teaching-landing/thank-you");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Enquiry submit nahi ho payi. Dobara try karein.");
       setPending(false);
