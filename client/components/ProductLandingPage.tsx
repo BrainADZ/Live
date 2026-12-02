@@ -9,7 +9,7 @@ import layout from "@/components/ProductLayout.module.css";
 import ProductSectionNav from "@/components/ProductSectionNav";
 
 type Props = { title: string; description: string; image: string; heroImage: string; thankYouHref: string; applications: string[]; features: string[]; details: string[][]; variants: KioskVariant[] };
-export default function ProductLandingPage({title, description, image, heroImage, thankYouHref, applications, features, details, variants}: Props) {
+export default function ProductLandingPage({title, description, image, heroImage, thankYouHref, applications, features, variants}: Props) {
  const form = () => <ProductEnquiryForm product={title} thankYouHref={thankYouHref} />;
  const faqs = [
   ["Where can this product be used?", `It can be configured for ${applications.join(", ")}.`],

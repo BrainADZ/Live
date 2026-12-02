@@ -76,7 +76,7 @@ export default function ERPLocations({ contentClassName, landingPage = false }: 
               {/* TOP ROW */}
               <div className="flex items-start justify-between">
                 {/* FLAG */}
-                <div className="flex h-[44px] w-[44px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#e2e2e2] bg-white">
+                <div className="flex h-11 w-[44px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#e2e2e2] bg-white">
                   <img
                     src={location.flag}
                     alt={`${location.country} flag`}

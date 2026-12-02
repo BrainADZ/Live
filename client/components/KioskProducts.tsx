@@ -1,4 +1,5 @@
-﻿"use client";
+﻿/* eslint-disable @next/next/no-img-element */
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import ProductEnquiryForm from "@/components/ProductEnquiryForm";
@@ -51,15 +52,15 @@ export default function KioskProducts({ title, description, variants, thankYouHr
       </div>
     </div>
 
-    <dialog ref={dialogRef} onClose={() => setIsOpen(false)} onClick={(event) => { if (event.target === dialogRef.current) dialogRef.current?.close(); }} className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-y-auto bg-white p-0 backdrop:bg-[#091633]/75">
+    <dialog ref={dialogRef} onClose={() => setIsOpen(false)} onClick={(event) => { if (event.target === dialogRef.current) dialogRef.current?.close(); }} className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-white p-0 backdrop:bg-[#091633]/75">
       <div className="relative min-h-full">
         <button type="button" aria-label="Close product details" onClick={() => dialogRef.current?.close()} className="fixed right-5 top-5 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-2xl text-[#193175] shadow-md">×</button>
-        <div className="grid min-h-[100dvh] lg:grid-cols-[minmax(0,1.3fr)_minmax(360px,0.7fr)]">
+        <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1.3fr)_minmax(360px,0.7fr)]">
           <div className="bg-[#f6f8fc] px-5 py-8 text-[#17243b] md:px-10 lg:px-12 lg:py-10">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#31569c]">{title}</p>
             <h2 className="mt-2 pr-12 text-3xl font-semibold md:text-4xl">{selected.name}</h2>
             <div className="mt-7 grid gap-6 sm:grid-cols-[minmax(0,500px)_minmax(0,1fr)] sm:items-start">
-              <div className="flex h-[300px] items-center justify-center overflow-hidden rounded-2xl bg-white p-5">
+              <div className="flex h-75 items-center justify-center overflow-hidden rounded-2xl bg-white p-5">
                 <img src={selected.image} alt={selected.name} className="h-full w-full object-contain" />
               </div>
               <div><h3 className="text-xl font-semibold">Key Features</h3><ul className="mt-3 space-y-2.5 text-sm leading-6 text-slate-700 md:text-base">{selected.features.map(feature => <li key={feature} className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#193175]">✓</span>{feature}</li>)}</ul></div>

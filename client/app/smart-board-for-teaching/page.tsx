@@ -4,8 +4,8 @@ import ERPLocations from "@/app/erp-landing/ERPLocations";
 import ProductClientCarousel from "@/components/ProductClientCarousel";
 import SmartBoardEnquiryForm, { SmartBoardAboutPopup } from "@/components/SmartBoardEnquiryForm";
 import SmartBoardHeroCarousel from "@/components/SmartBoardHeroCarousel";
-import SmartBoardStats from "./SmartBoardStats";
-import layout from "./SmartBoardLayout.module.css";
+import SmartBoardStats from "@/components/ProductStats";
+import layout from "@/components/ProductLayout.module.css";
 
 export const metadata: Metadata = {
   title: "Smart Board for Teaching | BrainADZ Live",

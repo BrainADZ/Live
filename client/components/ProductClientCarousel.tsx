@@ -17,7 +17,7 @@ export default function ProductClientCarousel({ heading, contentClassName, landi
           <div className="absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-[#193175]/5 blur-3xl" />
         </div>
 
-        <div className={contentClassName ? `relative ${contentClassName}` : "relative mx-auto max-w-[1900px] px-5 md:px-4 lg:px-12"}>
+        <div className={contentClassName ? `relative ${contentClassName}` : "relative mx-auto max-w-475 px-5 md:px-4 lg:px-12"}>
           {/* Section header */}
           <div className={landingPage ? "mb-10 border-b border-[#161616]/10 pb-8" : "mb-14 grid gap-8 border-b border-[#161616]/10 pb-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-end"}>
             <div>
@@ -49,7 +49,7 @@ export default function ProductClientCarousel({ heading, contentClassName, landi
               {Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={index}
-                  className="flex h-[120px] w-[220px] shrink-0 items-center justify-center border-r border-[#161616]/8 px-10 md:h-[140px] md:w-[260px]"
+                  className="flex h-30 w-55 shrink-0 items-center justify-center border-r border-[#161616]/8 px-10 md:h-35 md:w-65"
                 >
                   <div className="h-10 w-32 animate-pulse rounded-md bg-[#161616]/5" />
                 </div>
@@ -61,10 +61,10 @@ export default function ProductClientCarousel({ heading, contentClassName, landi
           {!isLoading && brands.length > 0 && (
             <div className="brand-carousel relative overflow-hidden">
               {/* Left fade */}
-              <div className="pointer-events-none absolute left-0 top-0 z-20 h-full w-16 bg-gradient-to-r from-white to-transparent md:w-32 lg:w-44" />
+              <div className="pointer-events-none absolute left-0 top-0 z-20 h-full w-16 bg-linear-to-r from-white to-transparent md:w-32 lg:w-44" />
 
               {/* Right fade */}
-              <div className="pointer-events-none absolute right-0 top-0 z-20 h-full w-16 bg-gradient-to-l from-white to-transparent md:w-32 lg:w-44" />
+              <div className="pointer-events-none absolute right-0 top-0 z-20 h-full w-16 bg-linear-to-l from-white to-transparent md:w-32 lg:w-44" />
 
               <div className="brand-track">
                 {/* First brand group */}
@@ -92,7 +92,7 @@ export default function ProductClientCarousel({ heading, contentClassName, landi
 
           {/* Empty state */}
           {!isLoading && brands.length === 0 && (
-            <div className="flex min-h-[130px] items-center justify-center border-y border-[#161616]/10">
+            <div className="flex min-h-32.5 items-center justify-center border-y border-[#161616]/10">
               <p className="text-[14px] font-light text-[#161616]/50">
                 Brand logos will appear here.
               </p>
@@ -175,13 +175,13 @@ export default function ProductClientCarousel({ heading, contentClassName, landi
 
 function BrandItem({ brand }: { brand: Brand }) {
   return (
-    <div className="brand-item group flex h-[120px] w-[220px] shrink-0 items-center justify-center border-r border-[#161616]/8 px-10 md:h-[140px] md:w-[260px]">
+    <div className="brand-item group flex h-30 w-55 shrink-0 items-center justify-center border-r border-[#161616]/8 px-10 md:h-35 md:w-65">
       <img
         src={brand.logo}
         alt={`${brand.name} logo`}
         loading="lazy"
         decoding="async"
-        className="max-h-[46px] max-w-[140px] object-contain opacity-100 transition-all duration-500 group-hover:scale-105 group-hover:opacity-50 group-hover:grayscale md:max-h-[52px] md:max-w-[160px]"
+        className="max-h-11.5 max-w-35 object-contain opacity-100 transition-all duration-500 group-hover:scale-105 group-hover:opacity-50 group-hover:grayscale md:max-h-13 md:max-w-40"
         onError={(event) => {
           event.currentTarget.style.display = "none";
 
