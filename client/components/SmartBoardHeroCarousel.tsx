@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const slides = [
   { src: "/hero/teaching.webp", alt: "Interactive smart board in a classroom" },
   { src: "/hero/edu-tech.webp", alt: "Digital learning in an education space" },
-  { src: "/overview/Teaching-Panel.webp", alt: "Smart teaching panel for presentations" },
+  { src: "/overview/teaching-Panel.webp", alt: "Smart teaching panel for presentations" },
 ];
 
 export default function SmartBoardHeroCarousel() {
