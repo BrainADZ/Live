@@ -24,7 +24,7 @@ export default function ERPTestimonials({
 
     const observer = new IntersectionObserver(
       ([entry]) => setVisible(entry.isIntersecting),
-      { threshold: 0.25 },
+      { threshold: 0.25 }
     );
 
     observer.observe(section);
@@ -51,7 +51,7 @@ export default function ERPTestimonials({
   const changeSlide = (direction: number) => {
     setActiveIndex(
       (current) =>
-        (current + direction + testimonials.length) % testimonials.length,
+        (current + direction + testimonials.length) % testimonials.length
     );
   };
 
@@ -111,7 +111,11 @@ export default function ERPTestimonials({
             {testimonials.map((testimonial, index) => (
               <figure
                 key={testimonial.name}
-                className={`col-start-1 row-start-1 m-0 min-w-0 ${index === activeIndex ? "visible" : "pointer-events-none invisible"}`}
+                className={`col-start-1 row-start-1 m-0 min-w-0 ${
+                  index === activeIndex
+                    ? "visible"
+                    : "pointer-events-none invisible"
+                }`}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${testimonials.length}`}
@@ -167,7 +171,9 @@ export default function ERPTestimonials({
                 onClick={() => setActiveIndex(index)}
               >
                 <span
-                  className={`size-2.5 rounded-full ${index === activeIndex ? "bg-[#62666c]" : "bg-[#b8bbc0]"}`}
+                  className={`size-2.5 rounded-full ${
+                    index === activeIndex ? "bg-[#62666c]" : "bg-[#b8bbc0]"
+                  }`}
                 />
               </button>
             ))}

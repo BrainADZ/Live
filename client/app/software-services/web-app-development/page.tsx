@@ -804,7 +804,7 @@ export default function WebAppDevelopmentPage() {
                   <CheckCircle2 size={20} className="text-[#193175]" />
                   {item}
                 </div>
-              ),
+              )
             )}
           </div>
         </div>
@@ -1108,7 +1108,11 @@ export default function WebAppDevelopmentPage() {
             {faqs.map((faq, index) => (
               <div
                 key={faq.q}
-                className={`group overflow-hidden rounded-[26px] border bg-white transition-all duration-300 ${openFaq === index ? "border-[#193175]/35 shadow-[0_22px_70px_rgba(60,91,155,0.12)]" : "border-black/10 shadow-[0_12px_42px_rgba(0,0,0,0.035)] hover:-translate-y-1 hover:border-[#193175]/25 hover:shadow-[0_18px_56px_rgba(60,91,155,0.08)]"}`}
+                className={`group overflow-hidden rounded-[26px] border bg-white transition-all duration-300 ${
+                  openFaq === index
+                    ? "border-[#193175]/35 shadow-[0_22px_70px_rgba(60,91,155,0.12)]"
+                    : "border-black/10 shadow-[0_12px_42px_rgba(0,0,0,0.035)] hover:-translate-y-1 hover:border-[#193175]/25 hover:shadow-[0_18px_56px_rgba(60,91,155,0.08)]"
+                }`}
               >
                 <button
                   type="button"
@@ -1118,7 +1122,11 @@ export default function WebAppDevelopmentPage() {
                 >
                   <span className="flex items-center gap-4">
                     <span
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold transition duration-300 ${openFaq === index ? "bg-[#193175] text-white" : "bg-[#193175]/10 text-[#193175] group-hover:bg-[#193175] group-hover:text-white"}`}
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold transition duration-300 ${
+                        openFaq === index
+                          ? "bg-[#193175] text-white"
+                          : "bg-[#193175]/10 text-[#193175] group-hover:bg-[#193175] group-hover:text-white"
+                      }`}
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -1129,7 +1137,11 @@ export default function WebAppDevelopmentPage() {
                   </span>
 
                   <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition duration-300 ${openFaq === index ? "bg-[#193175] text-white" : "bg-[#f6f8fc] text-[#193175] group-hover:bg-[#193175]/10"}`}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition duration-300 ${
+                      openFaq === index
+                        ? "bg-[#193175] text-white"
+                        : "bg-[#f6f8fc] text-[#193175] group-hover:bg-[#193175]/10"
+                    }`}
                   >
                     {openFaq === index ? (
                       <Minus size={18} />

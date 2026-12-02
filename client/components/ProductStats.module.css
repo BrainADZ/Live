@@ -29,8 +29,14 @@
 }
 
 @media (min-width: 1024px) {
-  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .item:nth-child(2n)::after { display: block; }
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .item:nth-child(2n)::after {
+    display: block;
+  }
   .item:nth-child(4n)::after,
-  .item:nth-last-child(-n + 4)::before { display: none; }
+  .item:nth-last-child(-n + 4)::before {
+    display: none;
+  }
 }

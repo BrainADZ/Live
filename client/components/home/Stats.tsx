@@ -70,7 +70,7 @@ export default function StatsSection() {
           const easedProgress = 1 - Math.pow(1 - progress, 3);
 
           setCounts(
-            stats.map((item) => Math.floor(item.value * easedProgress)),
+            stats.map((item) => Math.floor(item.value * easedProgress))
           );
 
           if (progress < 1) {
@@ -82,7 +82,7 @@ export default function StatsSection() {
 
         animationFrame.current = requestAnimationFrame(updateCounts);
       },
-      { threshold: 0.3 },
+      { threshold: 0.3 }
     );
 
     observer.observe(section);

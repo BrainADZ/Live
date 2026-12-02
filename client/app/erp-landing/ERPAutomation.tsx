@@ -74,7 +74,7 @@ const slides = [
   },
 ];
 
-function WorkflowPreview({ slide }: { slide: (typeof slides)[number] }) {
+function WorkflowPreview({ slide }: { slide: typeof slides[number] }) {
   return (
     <div
       className="@container relative aspect-832/360 overflow-hidden bg-[linear-gradient(120deg,#9dcbff,#b8d2d2_57%,#e4d57a)]"
@@ -146,7 +146,13 @@ function WorkflowPreview({ slide }: { slide: (typeof slides)[number] }) {
                       key={item}
                     >
                       <span
-                        className={`mt-[0.25cqw] size-[0.65cqw] shrink-0 rounded-full ${index === 1 ? "bg-[#ed5671]" : index === 2 ? "bg-[#ffbc22]" : "bg-[#498eff]"}`}
+                        className={`mt-[0.25cqw] size-[0.65cqw] shrink-0 rounded-full ${
+                          index === 1
+                            ? "bg-[#ed5671]"
+                            : index === 2
+                            ? "bg-[#ffbc22]"
+                            : "bg-[#498eff]"
+                        }`}
                       />
                       <div className="grid min-w-0 flex-1 gap-[0.5cqw]">
                         <span>{item}</span>

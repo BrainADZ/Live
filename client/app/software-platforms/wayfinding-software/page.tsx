@@ -203,7 +203,11 @@ function ImageSlot({
 }: SoftwarePageContent["images"][number]) {
   return (
     <div
-      className={`relative flex w-full items-center justify-center overflow-hidden rounded-[24px] border border-[#dfe6f1] bg-[#f2f5fa] shadow-[0_24px_80px_rgba(0,0,0,0.07)] ${shape === "phone" ? "mx-auto max-w-95 aspect-[390/844] max-h-[65svh]" : "h-[clamp(260px,55vw,600px)] max-h-[65svh]"}`}
+      className={`relative flex w-full items-center justify-center overflow-hidden rounded-[24px] border border-[#dfe6f1] bg-[#f2f5fa] shadow-[0_24px_80px_rgba(0,0,0,0.07)] ${
+        shape === "phone"
+          ? "mx-auto max-w-95 aspect-[390/844] max-h-[65svh]"
+          : "h-[clamp(260px,55vw,600px)] max-h-[65svh]"
+      }`}
     >
       {src ? (
         <Image
@@ -532,7 +536,11 @@ export default function Page() {
             {detail.faqs.map((faq, index) => (
               <div
                 key={faq.q}
-                className={`overflow-hidden rounded-[26px] border bg-white transition ${openFaq === index ? "border-[#193175]/35 shadow-[0_22px_70px_rgba(60,91,155,0.12)]" : "border-black/10"}`}
+                className={`overflow-hidden rounded-[26px] border bg-white transition ${
+                  openFaq === index
+                    ? "border-[#193175]/35 shadow-[0_22px_70px_rgba(60,91,155,0.12)]"
+                    : "border-black/10"
+                }`}
               >
                 <button
                   type="button"

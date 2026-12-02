@@ -232,7 +232,7 @@ export default function ContactPage() {
       setFormStatus(
         error instanceof Error
           ? error.message
-          : "Failed to send enquiry. Please try again.",
+          : "Failed to send enquiry. Please try again."
       );
     } finally {
       setIsSubmitting(false);
@@ -506,7 +506,7 @@ export default function ContactPage() {
                     value={selectedCategory}
                     onChange={(event) => {
                       setSelectedCategory(
-                        event.target.value as ServiceCategory,
+                        event.target.value as ServiceCategory
                       );
 
                       setSelectedService("");

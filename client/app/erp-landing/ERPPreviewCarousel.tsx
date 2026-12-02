@@ -29,7 +29,7 @@ export default function ERPPreviewCarousel({
 
     const observer = new IntersectionObserver(
       ([entry]) => setVisible(entry.isIntersecting),
-      { threshold: 0.25 },
+      { threshold: 0.25 }
     );
 
     observer.observe(slider);
@@ -55,7 +55,7 @@ export default function ERPPreviewCarousel({
 
   const changeSlide = (direction: number) => {
     setActiveIndex(
-      (current) => (current + direction + slides.length) % slides.length,
+      (current) => (current + direction + slides.length) % slides.length
     );
   };
 
@@ -104,7 +104,11 @@ export default function ERPPreviewCarousel({
         {slides.map((slide, index) => (
           <div
             key={slide.title}
-            className={`col-start-1 row-start-1 min-w-0 ${index === activeIndex ? "visible" : "pointer-events-none invisible"}`}
+            className={`col-start-1 row-start-1 min-w-0 ${
+              index === activeIndex
+                ? "visible"
+                : "pointer-events-none invisible"
+            }`}
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${slides.length}: ${slide.title}`}
@@ -128,7 +132,9 @@ export default function ERPPreviewCarousel({
               onClick={() => setActiveIndex(index)}
             >
               <span
-                className={`size-2.5 rounded-full ${index === activeIndex ? "bg-[#656970]" : "bg-[#bdc0c5]"}`}
+                className={`size-2.5 rounded-full ${
+                  index === activeIndex ? "bg-[#656970]" : "bg-[#bdc0c5]"
+                }`}
               />
             </button>
           ))}

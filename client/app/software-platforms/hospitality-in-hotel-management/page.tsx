@@ -572,7 +572,6 @@ export default function HospitalityManagementSoftwarePage() {
         </div>
       </section>
 
-
       {/* INTEGRATIONS */}
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
         <div className="mx-auto max-w-450">

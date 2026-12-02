@@ -211,10 +211,10 @@ export default function ApkDownloadPage() {
                       app.icon === "player"
                         ? "bg-blue-600 shadow-blue-200"
                         : app.icon === "updater"
-                          ? "bg-teal-600 shadow-teal-200"
-                          : app.icon === "controller"
-                            ? "bg-violet-600 shadow-violet-200"
-                            : "bg-amber-500 shadow-amber-200"
+                        ? "bg-teal-600 shadow-teal-200"
+                        : app.icon === "controller"
+                        ? "bg-violet-600 shadow-violet-200"
+                        : "bg-amber-500 shadow-amber-200"
                     }`}
                   >
                     <AppIcon type={app.icon} />
@@ -229,10 +229,10 @@ export default function ApkDownloadPage() {
                     app.icon === "player"
                       ? "text-blue-600"
                       : app.icon === "updater"
-                        ? "text-teal-600"
-                        : app.icon === "controller"
-                          ? "text-violet-600"
-                          : "text-amber-600"
+                      ? "text-teal-600"
+                      : app.icon === "controller"
+                      ? "text-violet-600"
+                      : "text-amber-600"
                   }`}
                 >
                   {app.label}
@@ -270,10 +270,10 @@ export default function ApkDownloadPage() {
                     app.icon === "player"
                       ? "bg-blue-600 shadow-blue-200 hover:bg-blue-700 focus:ring-blue-200"
                       : app.icon === "updater"
-                        ? "bg-teal-600 shadow-teal-200 hover:bg-teal-700 focus:ring-teal-200"
-                        : app.icon === "controller"
-                          ? "bg-violet-600 shadow-violet-200 hover:bg-violet-700 focus:ring-violet-200"
-                          : "bg-amber-500 shadow-amber-200 hover:bg-amber-600 focus:ring-amber-200"
+                      ? "bg-teal-600 shadow-teal-200 hover:bg-teal-700 focus:ring-teal-200"
+                      : app.icon === "controller"
+                      ? "bg-violet-600 shadow-violet-200 hover:bg-violet-700 focus:ring-violet-200"
+                      : "bg-amber-500 shadow-amber-200 hover:bg-amber-600 focus:ring-amber-200"
                   }`}
                 >
                   <DownloadIcon />

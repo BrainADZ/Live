@@ -49,11 +49,11 @@ const normalizedDigitalSignageProducts = menuContent["Digital Signage Products"]
           title: "Digital Teaching & Conference Board (IFPD)",
           href: "/digital-signage-products/digital-teaching-conference-board-ifpd",
         }
-      : item,
+      : item
   );
 
 const interactivePanelIndex = normalizedDigitalSignageProducts.findIndex(
-  (item) => item.title === "Digital Teaching & Conference Board (IFPD)",
+  (item) => item.title === "Digital Teaching & Conference Board (IFPD)"
 );
 
 const updatedDigitalSignageProducts =
@@ -73,22 +73,20 @@ const posPlatform: MenuItem = {
 const virtualTrialRoomTitles = ["Virtual Trial Room", "Virtual Trail Room"];
 
 const hasVirtualTrialRoom = menuContent["Software Platforms"].some((item) =>
-  virtualTrialRoomTitles.includes(item.title),
+  virtualTrialRoomTitles.includes(item.title)
 );
 
 const softwarePlatformsWithPos = hasVirtualTrialRoom
   ? menuContent["Software Platforms"].map((item) =>
-      virtualTrialRoomTitles.includes(item.title) ? posPlatform : item,
+      virtualTrialRoomTitles.includes(item.title) ? posPlatform : item
     )
   : menuContent["Software Platforms"].some(
-        (item) => item.title === "POS" || item.title === "POS Software",
-      )
-    ? menuContent["Software Platforms"].map((item) =>
-        item.title === "POS" || item.title === "POS Software"
-          ? posPlatform
-          : item,
-      )
-    : [...menuContent["Software Platforms"], posPlatform];
+      (item) => item.title === "POS" || item.title === "POS Software"
+    )
+  ? menuContent["Software Platforms"].map((item) =>
+      item.title === "POS" || item.title === "POS Software" ? posPlatform : item
+    )
+  : [...menuContent["Software Platforms"], posPlatform];
 
 const hospitalityPlatform: MenuItem = {
   title: "Hospitality In Hotel Management",
@@ -96,11 +94,11 @@ const hospitalityPlatform: MenuItem = {
 };
 
 const softwarePlatformsWithoutHospitality = softwarePlatformsWithPos.filter(
-  (item) => item.title !== hospitalityPlatform.title,
+  (item) => item.title !== hospitalityPlatform.title
 );
 
 const posPlatformIndex = softwarePlatformsWithoutHospitality.findIndex(
-  (item) => item.title === posPlatform.title,
+  (item) => item.title === posPlatform.title
 );
 
 const updatedSoftwarePlatforms =
@@ -302,7 +300,7 @@ export default function Navbar() {
     ? searchLinks.filter((item) =>
         `${item.label} ${item.description} ${item.keywords}`
           .toLowerCase()
-          .includes(searchQuery.toLowerCase()),
+          .includes(searchQuery.toLowerCase())
       )
     : searchLinks.slice(0, 8);
 

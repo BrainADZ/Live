@@ -904,7 +904,9 @@ export default function AppModernizationPage() {
                 >
                   {tab.label}
                   <span
-                    className={`absolute bottom-0 left-1/2 h-0.5 -translate-x-1/2 bg-[#193175] transition-all duration-300 ${isActive ? "w-full opacity-100" : "w-0 opacity-0"}`}
+                    className={`absolute bottom-0 left-1/2 h-0.5 -translate-x-1/2 bg-[#193175] transition-all duration-300 ${
+                      isActive ? "w-full opacity-100" : "w-0 opacity-0"
+                    }`}
                   />
                 </button>
               );
@@ -1074,7 +1076,11 @@ export default function AppModernizationPage() {
                 >
                   <span className="flex items-center gap-4">
                     <span
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold transition duration-300 ${openFaq === index ? "bg-[#193175] text-white" : "bg-[#193175]/10 text-[#193175] group-hover:bg-[#193175] group-hover:text-white"}`}
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold transition duration-300 ${
+                        openFaq === index
+                          ? "bg-[#193175] text-white"
+                          : "bg-[#193175]/10 text-[#193175] group-hover:bg-[#193175] group-hover:text-white"
+                      }`}
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -1083,7 +1089,11 @@ export default function AppModernizationPage() {
                     </span>
                   </span>
                   <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition duration-300 ${openFaq === index ? "bg-[#193175] text-white" : "bg-[#f6f8fc] text-[#193175] group-hover:bg-[#193175]/10"}`}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition duration-300 ${
+                      openFaq === index
+                        ? "bg-[#193175] text-white"
+                        : "bg-[#f6f8fc] text-[#193175] group-hover:bg-[#193175]/10"
+                    }`}
                   >
                     {openFaq === index ? (
                       <Minus size={18} />

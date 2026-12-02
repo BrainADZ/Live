@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return contentMetadata(
     study,
     `/case-studies/${encodeURIComponent(study.slug)}`,
-    study.summary,
+    study.summary
   );
 }
 
@@ -33,11 +33,11 @@ export default async function CaseStudyDetail({ params }: Props) {
     study.summary,
     richTextPlainText(study.challenge),
     ...(study.approach || []).map(
-      (item) => `${item.title} ${item.description}`,
+      (item) => `${item.title} ${item.description}`
     ),
     study.beforeAfter?.description,
     ...(study.beforeAfter?.items || []).map(
-      (item) => `${item.label} ${item.beforeValue} ${item.afterValue}`,
+      (item) => `${item.label} ${item.beforeValue} ${item.afterValue}`
     ),
     ...(study.results || []).map((item) => `${item.value} ${item.label}`),
     study.performanceEvidence?.description,
@@ -57,8 +57,8 @@ export default async function CaseStudyDetail({ params }: Props) {
               study,
               `/case-studies/${encodeURIComponent(study.slug)}`,
               study.summary,
-              "Article",
-            ),
+              "Article"
+            )
           ).replace(/</g, "\\u003c"),
         }}
       />

@@ -55,7 +55,7 @@ const isIndustryService = (title: string) => {
   const normalizedTitle = normalizeText(title);
 
   return industryServices.some((item) =>
-    normalizedTitle.includes(normalizeText(item)),
+    normalizedTitle.includes(normalizeText(item))
   );
 };
 
@@ -73,12 +73,12 @@ export default function PopupForm({
   const [showThankYou, setShowThankYou] = useState(false);
 
   const visibleSolutionCategories = solutionCategories.filter(
-    (category) => normalizeText(String(category)) !== "industries",
+    (category) => normalizeText(String(category)) !== "industries"
   );
 
   const selectedServices = selectedCategory
     ? (menuContent[selectedCategory] || []).filter(
-        (service) => !isIndustryService(service.title),
+        (service) => !isIndustryService(service.title)
       )
     : [];
 
@@ -133,7 +133,7 @@ export default function PopupForm({
 
       if (!response.ok) {
         throw new Error(
-          data.message || "Failed to send enquiry. Please try again.",
+          data.message || "Failed to send enquiry. Please try again."
         );
       }
 
@@ -146,7 +146,7 @@ export default function PopupForm({
       setErrorMessage(
         error instanceof Error
           ? error.message
-          : "Failed to send enquiry. Please try again.",
+          : "Failed to send enquiry. Please try again."
       );
     } finally {
       setIsSubmitting(false);
@@ -282,7 +282,9 @@ export default function PopupForm({
         className={
           embedded
             ? "relative w-full bg-white"
-            : `relative z-10 grid max-h-[92vh] w-full ${hideImage ? "max-w-170" : "max-w-280 lg:grid-cols-[0.9fr_1.1fr]"} overflow-hidden rounded-[30px] bg-white shadow-[0_35px_120px_rgba(0,0,0,0.35)]`
+            : `relative z-10 grid max-h-[92vh] w-full ${
+                hideImage ? "max-w-170" : "max-w-280 lg:grid-cols-[0.9fr_1.1fr]"
+              } overflow-hidden rounded-[30px] bg-white shadow-[0_35px_120px_rgba(0,0,0,0.35)]`
         }
       >
         {!embedded && (

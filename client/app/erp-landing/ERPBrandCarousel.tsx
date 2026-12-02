@@ -134,9 +134,8 @@ export default function ERPBrandCarousel() {
         .brand-item,
         .brand-item img,
         .brand-item span {
-          transition-property:
-            background-color, border-color, box-shadow, color, filter, opacity,
-            transform !important;
+          transition-property: background-color, border-color, box-shadow, color,
+            filter, opacity, transform !important;
           transition-duration: 300ms !important;
           transition-timing-function: ease !important;
         }

@@ -71,7 +71,7 @@ export default function CaseStudyListing({
       caseStudy.category.toLowerCase().includes(query) ||
       caseStudy.industry.toLowerCase().includes(query) ||
       caseStudy.services.some((service) =>
-        service.toLowerCase().includes(query),
+        service.toLowerCase().includes(query)
       );
 
     return matchesCategory && matchesSearch;
@@ -404,7 +404,7 @@ export default function CaseStudyListing({
                   type="button"
                   onClick={() =>
                     setVisibleCount((currentCount) =>
-                      Math.min(currentCount + 6, filteredCaseStudies.length),
+                      Math.min(currentCount + 6, filteredCaseStudies.length)
                     )
                   }
                   className="group inline-flex h-13.5 min-w-52 items-center justify-between rounded-sm border border-[#193175] px-6 text-[15px] font-medium text-[#193175] transition-all duration-300 hover:bg-[#193175] hover:text-white"

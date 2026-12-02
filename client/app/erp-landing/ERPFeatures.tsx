@@ -76,7 +76,7 @@ const slides = [
   },
 ];
 
-function WorkspaceSlide({ slide }: { slide: (typeof slides)[number] }) {
+function WorkspaceSlide({ slide }: { slide: typeof slides[number] }) {
   const Icon = slide.icon;
   return (
     <div
@@ -124,7 +124,11 @@ function WorkspaceSlide({ slide }: { slide: (typeof slides)[number] }) {
                 {row.map((cell, index) => (
                   <span
                     key={index}
-                    className={`overflow-hidden text-ellipsis whitespace-nowrap ${index === 3 ? "w-fit max-w-full rounded-2xl bg-[#e5f6ed] px-2 py-0.75 text-[9px] text-[#28966b]" : ""}`}
+                    className={`overflow-hidden text-ellipsis whitespace-nowrap ${
+                      index === 3
+                        ? "w-fit max-w-full rounded-2xl bg-[#e5f6ed] px-2 py-0.75 text-[9px] text-[#28966b]"
+                        : ""
+                    }`}
                   >
                     {cell}
                   </span>
@@ -165,7 +169,7 @@ function FeatureSlider() {
     if (!element) return;
     const observer = new IntersectionObserver(
       ([entry]) => setVisible(entry.isIntersecting),
-      { threshold: 0.25 },
+      { threshold: 0.25 }
     );
     observer.observe(element);
     return () => observer.disconnect();
@@ -254,7 +258,9 @@ function FeatureSlider() {
               onClick={() => goTo(index)}
             >
               <span
-                className={`size-2.5 rounded-full ${activeIndex === index ? "bg-[#63676b]" : "bg-[#cecece]"}`}
+                className={`size-2.5 rounded-full ${
+                  activeIndex === index ? "bg-[#63676b]" : "bg-[#cecece]"
+                }`}
               />
             </button>
           ))}
@@ -294,12 +300,12 @@ export default function ERPFeatures({
           .height ?? 50;
       const headerRevealOffset = Math.max(
         window.innerHeight * 0.28,
-        headerHeight + menuHeight + 64,
+        headerHeight + menuHeight + 64
       );
       setHeaderVisible(
         !!heroBounds &&
           heroBounds.height > 0 &&
-          heroBounds.bottom <= headerRevealOffset,
+          heroBounds.bottom <= headerRevealOffset
       );
       const offset =
         (headerRef.current?.getBoundingClientRect().height ?? 126) + 40;
@@ -335,7 +341,9 @@ export default function ERPFeatures({
     <>
       <div
         ref={headerRef}
-        className={`fixed inset-x-0 top-0 z-100 ${headerVisible ? "visible" : "pointer-events-none invisible"}`}
+        className={`fixed inset-x-0 top-0 z-100 ${
+          headerVisible ? "visible" : "pointer-events-none invisible"
+        }`}
         aria-hidden={!headerVisible}
         inert={!headerVisible}
       >
@@ -377,7 +385,11 @@ export default function ERPFeatures({
             <a
               key={section.id}
               href={`#${section.id}`}
-              className={`flex items-center border-b-3 px-5.25 py-2.25 text-lg leading-normal whitespace-nowrap max-[760px]:px-4 max-[760px]:text-[15px] ${activeSection === section.id ? "border-[#193175] text-[#193175]" : "border-transparent text-[#111]"}`}
+              className={`flex items-center border-b-3 px-5.25 py-2.25 text-lg leading-normal whitespace-nowrap max-[760px]:px-4 max-[760px]:text-[15px] ${
+                activeSection === section.id
+                  ? "border-[#193175] text-[#193175]"
+                  : "border-transparent text-[#111]"
+              }`}
               aria-current={
                 activeSection === section.id ? "location" : undefined
               }

@@ -71,7 +71,7 @@ function BuilderPreview() {
               >
                 {field}
               </span>
-            ),
+            )
           )}
         </div>
       </div>
@@ -82,7 +82,7 @@ function BuilderPreview() {
           {["Overview", "Orders", "Inventory", "Accounts", "Reports"].map(
             (item) => (
               <span key={item}>{item}</span>
-            ),
+            )
           )}
         </aside>
 
@@ -246,7 +246,9 @@ function ReportingPreview() {
             key={person.initials}
           >
             <span
-              className={`grid size-[3.3cqw] shrink-0 place-items-center rounded-full border-[0.3cqw] border-[#e2e9f1] text-[0.9cqw] text-white ${index === 1 ? "bg-[#d3beca]" : "bg-[#bfcfdf]"}`}
+              className={`grid size-[3.3cqw] shrink-0 place-items-center rounded-full border-[0.3cqw] border-[#e2e9f1] text-[0.9cqw] text-white ${
+                index === 1 ? "bg-[#d3beca]" : "bg-[#bfcfdf]"
+              }`}
             >
               {person.initials}
             </span>

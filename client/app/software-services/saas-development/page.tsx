@@ -866,7 +866,9 @@ export default function SaaSDevelopmentPage() {
                 >
                   {tab.label}
                   <span
-                    className={`absolute bottom-0 left-1/2 h-0.5 -translate-x-1/2 bg-[#193175] transition-all duration-300 ${isActive ? "w-full opacity-100" : "w-0 opacity-0"}`}
+                    className={`absolute bottom-0 left-1/2 h-0.5 -translate-x-1/2 bg-[#193175] transition-all duration-300 ${
+                      isActive ? "w-full opacity-100" : "w-0 opacity-0"
+                    }`}
                   />
                 </button>
               );
@@ -1000,7 +1002,11 @@ export default function SaaSDevelopmentPage() {
             {faqs.map((faq, index) => (
               <div
                 key={faq.q}
-                className={`overflow-hidden rounded-[26px] border bg-white transition-all duration-300 ${openFaq === index ? "border-[#193175]/35 shadow-[0_22px_70px_rgba(60,91,155,0.12)]" : "border-black/10"}`}
+                className={`overflow-hidden rounded-[26px] border bg-white transition-all duration-300 ${
+                  openFaq === index
+                    ? "border-[#193175]/35 shadow-[0_22px_70px_rgba(60,91,155,0.12)]"
+                    : "border-black/10"
+                }`}
               >
                 <button
                   type="button"

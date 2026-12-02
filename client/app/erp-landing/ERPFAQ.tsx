@@ -33,7 +33,7 @@ const questions = [
 
 export default function ERPFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(
-    questions.length - 1,
+    questions.length - 1
   );
 
   return (

@@ -8,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ProductThankYou productName="Smart Board for Teaching" returnHref="/smart-board-for-teaching-landing" />;
+  return (
+    <ProductThankYou
+      productName="Smart Board for Teaching"
+      returnHref="/smart-board-for-teaching-landing"
+    />
+  );
 }

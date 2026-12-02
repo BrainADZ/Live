@@ -74,7 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...studies.docs.map((doc) => ({ doc, prefix: "/case-studies" })),
   ]
     .filter(
-      ({ doc }) => !doc.seo?.noIndex && !doc.seo?.robots?.includes("noindex"),
+      ({ doc }) => !doc.seo?.noIndex && !doc.seo?.robots?.includes("noindex")
     )
     .map(({ doc, prefix }) => ({
       url: `${siteUrl}${prefix}/${encodeURIComponent(doc.slug)}`,

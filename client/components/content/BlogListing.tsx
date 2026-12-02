@@ -236,7 +236,11 @@ export default function BlogListing({
             </h2>
 
             <div
-              className={`grid grid-cols-1 overflow-hidden rounded-[18px] border border-[#dfe6f1] bg-white shadow-[0_24px_80px_rgba(22,22,22,0.06)] ${supportingFeaturedArticles.length ? "lg:grid-cols-[1fr_1fr]" : ""}`}
+              className={`grid grid-cols-1 overflow-hidden rounded-[18px] border border-[#dfe6f1] bg-white shadow-[0_24px_80px_rgba(22,22,22,0.06)] ${
+                supportingFeaturedArticles.length
+                  ? "lg:grid-cols-[1fr_1fr]"
+                  : ""
+              }`}
               data-aos="fade-up"
               data-aos-delay="100"
             >
@@ -301,8 +305,8 @@ export default function BlogListing({
                         index === 0
                           ? "border-b border-[#dfe6f1] md:col-span-2"
                           : index === 1
-                            ? "border-b border-[#dfe6f1] md:border-b-0 md:border-r"
-                            : ""
+                          ? "border-b border-[#dfe6f1] md:border-b-0 md:border-r"
+                          : ""
                       }`}
                     >
                       {/* FEATURED BLOG IMAGE */}
@@ -543,7 +547,7 @@ export default function BlogListing({
                   type="button"
                   onClick={() =>
                     setVisibleCount((currentCount) =>
-                      Math.min(currentCount + 6, filteredArticles.length),
+                      Math.min(currentCount + 6, filteredArticles.length)
                     )
                   }
                   className="group inline-flex h-13.5 min-w-55 items-center justify-between rounded-sm border border-[#193175] px-6 text-[15px] font-medium text-[#193175] transition-all duration-300 hover:bg-[#193175] hover:text-white"

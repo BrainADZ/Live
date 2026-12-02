@@ -773,11 +773,17 @@ export default function ERPDevelopmentPage() {
                   key={tab.value}
                   type="button"
                   onClick={() => setActiveTab(tab.value)}
-                  className={`relative pb-3 text-[17px] font-light leading-none tracking-[-0.2px] transition-all duration-300 md:text-[19px] ${isActive ? "text-[#161616]" : "text-[#8d8d8d] hover:text-[#193175]"}`}
+                  className={`relative pb-3 text-[17px] font-light leading-none tracking-[-0.2px] transition-all duration-300 md:text-[19px] ${
+                    isActive
+                      ? "text-[#161616]"
+                      : "text-[#8d8d8d] hover:text-[#193175]"
+                  }`}
                 >
                   {tab.label}
                   <span
-                    className={`absolute bottom-0 left-1/2 h-0.5 -translate-x-1/2 bg-[#193175] transition-all duration-300 ${isActive ? "w-full opacity-100" : "w-0 opacity-0"}`}
+                    className={`absolute bottom-0 left-1/2 h-0.5 -translate-x-1/2 bg-[#193175] transition-all duration-300 ${
+                      isActive ? "w-full opacity-100" : "w-0 opacity-0"
+                    }`}
                   />
                 </button>
               );
@@ -797,7 +803,11 @@ export default function ERPDevelopmentPage() {
                   {row.map((item, index) => (
                     <div
                       key={item.name}
-                      className={`group flex min-h-29.5 w-1/2 flex-col items-center justify-center px-5 py-4 text-center transition-all duration-300 hover:bg-[#f8faff] sm:w-1/3 md:w-37.5 lg:w-36.25 ${index !== row.length - 1 ? "md:border-r md:border-dotted md:border-[#bdbdbd]" : ""}`}
+                      className={`group flex min-h-29.5 w-1/2 flex-col items-center justify-center px-5 py-4 text-center transition-all duration-300 hover:bg-[#f8faff] sm:w-1/3 md:w-37.5 lg:w-36.25 ${
+                        index !== row.length - 1
+                          ? "md:border-r md:border-dotted md:border-[#bdbdbd]"
+                          : ""
+                      }`}
                     >
                       <div className="flex h-11.5 w-full items-center justify-center">
                         <img
@@ -912,7 +922,11 @@ export default function ERPDevelopmentPage() {
             {faqs.map((faq, index) => (
               <div
                 key={faq.q}
-                className={`group overflow-hidden rounded-[26px] border bg-white transition-all duration-300 ${openFaq === index ? "border-[#193175]/35 shadow-[0_22px_70px_rgba(60,91,155,0.12)]" : "border-black/10 shadow-[0_12px_42px_rgba(0,0,0,0.035)] hover:-translate-y-1 hover:border-[#193175]/25"}`}
+                className={`group overflow-hidden rounded-[26px] border bg-white transition-all duration-300 ${
+                  openFaq === index
+                    ? "border-[#193175]/35 shadow-[0_22px_70px_rgba(60,91,155,0.12)]"
+                    : "border-black/10 shadow-[0_12px_42px_rgba(0,0,0,0.035)] hover:-translate-y-1 hover:border-[#193175]/25"
+                }`}
               >
                 <button
                   type="button"
@@ -922,7 +936,11 @@ export default function ERPDevelopmentPage() {
                 >
                   <span className="flex items-center gap-4">
                     <span
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold transition duration-300 ${openFaq === index ? "bg-[#193175] text-white" : "bg-[#193175]/10 text-[#193175]"}`}
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold transition duration-300 ${
+                        openFaq === index
+                          ? "bg-[#193175] text-white"
+                          : "bg-[#193175]/10 text-[#193175]"
+                      }`}
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -931,7 +949,11 @@ export default function ERPDevelopmentPage() {
                     </span>
                   </span>
                   <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition duration-300 ${openFaq === index ? "bg-[#193175] text-white" : "bg-[#f6f8fc] text-[#193175]"}`}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition duration-300 ${
+                      openFaq === index
+                        ? "bg-[#193175] text-white"
+                        : "bg-[#f6f8fc] text-[#193175]"
+                    }`}
                   >
                     {openFaq === index ? (
                       <Minus size={18} />

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return contentMetadata(
     post,
     `/blog/${encodeURIComponent(post.slug)}`,
-    post.excerpt || richTextPlainText(post.content),
+    post.excerpt || richTextPlainText(post.content)
   );
 }
 
@@ -39,8 +39,8 @@ export default async function BlogDetail({ params }: Props) {
               post,
               `/blog/${encodeURIComponent(post.slug)}`,
               post.excerpt || text.slice(0, 200),
-              "BlogPosting",
-            ),
+              "BlogPosting"
+            )
           ).replace(/</g, "\\u003c"),
         }}
       />

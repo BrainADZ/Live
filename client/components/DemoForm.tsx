@@ -83,7 +83,7 @@ export default function DemoForm({
           "utm_term",
           "utm_content",
           "gclid",
-        ].map((key) => [key, campaign.get(key) || ""]),
+        ].map((key) => [key, campaign.get(key) || ""])
       ),
     };
     const fingerprint = JSON.stringify(payload);
@@ -110,7 +110,7 @@ export default function DemoForm({
       if (!response.ok || !data.success) {
         throw new Error(
           data.message ||
-            "Unable to submit your demo request. Please try again.",
+            "Unable to submit your demo request. Please try again."
         );
       }
 
@@ -125,7 +125,7 @@ export default function DemoForm({
       setSubmitError(
         error instanceof Error
           ? error.message
-          : "Unable to submit your demo request. Please try again.",
+          : "Unable to submit your demo request. Please try again."
       );
     } finally {
       submissionPending.current = false;
@@ -338,7 +338,7 @@ export default function DemoForm({
                 onInput={(event) => {
                   event.currentTarget.value = event.currentTarget.value.replace(
                     /\p{N}/gu,
-                    "",
+                    ""
                   );
                 }}
                 placeholder="Company name"
@@ -455,14 +455,22 @@ export default function DemoForm({
                 rows={embedded ? 3 : 4}
                 required
                 placeholder="Describe your requirements"
-                className={`w-full resize-none border bg-white pr-4 py-3.5 pl-11 font-light text-[#243247] outline-none transition placeholder:text-[#607089] focus:border-[#193175] focus:shadow-[0_0_0_4px_rgba(60,91,155,0.08)] ${compactErp ? "rounded-[18px] border-[#d6d6d6] text-[13px]" : "rounded-[10px] border-[#d4deeb] text-sm"}`}
+                className={`w-full resize-none border bg-white pr-4 py-3.5 pl-11 font-light text-[#243247] outline-none transition placeholder:text-[#607089] focus:border-[#193175] focus:shadow-[0_0_0_4px_rgba(60,91,155,0.08)] ${
+                  compactErp
+                    ? "rounded-[18px] border-[#d6d6d6] text-[13px]"
+                    : "rounded-[10px] border-[#d4deeb] text-sm"
+                }`}
               />
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`inline-flex w-full items-center justify-center gap-3 bg-[#193175] px-6 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-65 md:col-span-2 ${compactErp ? "h-12 rounded-[28px] hover:bg-[#26468f]" : "h-12.5 rounded-[10px] shadow-[0_16px_34px_rgba(60,91,155,0.25)] hover:-translate-y-0.5 hover:bg-[#2f4a82]"}`}
+              className={`inline-flex w-full items-center justify-center gap-3 bg-[#193175] px-6 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-65 md:col-span-2 ${
+                compactErp
+                  ? "h-12 rounded-[28px] hover:bg-[#26468f]"
+                  : "h-12.5 rounded-[10px] shadow-[0_16px_34px_rgba(60,91,155,0.25)] hover:-translate-y-0.5 hover:bg-[#2f4a82]"
+              }`}
             >
               <Send size={18} />
               {isSubmitting ? "Submitting Request..." : "Submit Request"}

@@ -54,7 +54,7 @@ function renderNode(node: RichTextNode, key: number): ReactNode {
       return createElement(
         /^h[1-6]$/.test(node.tag || "") ? node.tag! : "h2",
         { ...props, key },
-        children,
+        children
       );
     case "quote":
       return (
@@ -101,14 +101,14 @@ function renderNode(node: RichTextNode, key: number): ReactNode {
         relation?.relationTo === "blog-posts"
           ? "/blog"
           : relation?.relationTo === "case-studies"
-            ? "/case-studies"
-            : undefined;
+          ? "/case-studies"
+          : undefined;
       const href = safeURL(
         node.fields?.linkType === "internal"
           ? prefix && document?.slug
             ? `${prefix}/${encodeURIComponent(document.slug)}`
             : undefined
-          : node.fields?.url,
+          : node.fields?.url
       );
       return href ? (
         <a
@@ -151,8 +151,8 @@ function renderNode(node: RichTextNode, key: number): ReactNode {
         node.relationTo === "blog-posts"
           ? "/blog"
           : node.relationTo === "case-studies"
-            ? "/case-studies"
-            : undefined;
+          ? "/case-studies"
+          : undefined;
       return doc?.slug && prefix ? (
         <p key={key}>
           <a href={`${prefix}/${encodeURIComponent(doc.slug)}`}>
@@ -184,7 +184,7 @@ function renderNode(node: RichTextNode, key: number): ReactNode {
           colSpan: node.colSpan || 1,
           rowSpan: node.rowSpan || 1,
         },
-        children,
+        children
       );
     case "block":
       if (node.fields?.blockType === "faq")

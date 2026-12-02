@@ -37,7 +37,7 @@ export async function GET() {
         a.name.localeCompare(b.name, undefined, {
           numeric: true,
           sensitivity: "base",
-        }),
+        })
       )
       .map((file) => ({
         name: formatBrandName(file.name),
@@ -59,7 +59,7 @@ export async function GET() {
       },
       {
         status: 500,
-      },
+      }
     );
   }
 }

@@ -40,7 +40,7 @@ const supportingWords = new Set([
 
 /** Title-case heading text without changing body copy, brands or acronyms. */
 export function titleCaseHeading<T extends string | number | null | undefined>(
-  value: T,
+  value: T
 ): T {
   if (typeof value !== "string") return value;
 
@@ -52,6 +52,6 @@ export function titleCaseHeading<T extends string | number | null | undefined>(
       // Internal capitals identify names such as iOS, BrainADZ, SaaS and APIs.
       if (/[A-Z]/.test(word.slice(1))) return word;
       return word.charAt(0).toUpperCase() + word.slice(1);
-    },
+    }
   ) as T;
 }
