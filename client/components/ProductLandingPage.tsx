@@ -145,7 +145,7 @@ export default function ProductLandingPage({
           See How {title} Works
         </h2>
         <p className="mt-4 max-w-3xl text-lg text-slate-600">{description}</p>
-        <div className="mt-9 flex aspect-video max-h-[580px] items-center justify-center rounded-3xl border border-[#d9e3f2] bg-[#eaf0fa] text-center">
+        <div className="mt-9 flex aspect-video max-h-145 items-center justify-center rounded-3xl border border-[#d9e3f2] bg-[#eaf0fa] text-center">
           <div>
             <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#193175] text-3xl text-white">
               ▶
@@ -184,7 +184,7 @@ export default function ProductLandingPage({
           <p className="mt-4 text-lg text-white/80">
             Tell us about your space and requirements.
           </p>
-          <div className="mx-auto mt-8 grid max-w-[520px] justify-items-center gap-5 sm:grid-cols-2">
+          <div className="mx-auto mt-8 grid max-w-130 justify-items-center gap-5 sm:grid-cols-2">
             {[
               {
                 image: "/team/cops.png",
@@ -199,12 +199,12 @@ export default function ProductLandingPage({
             ].map((member) => (
               <article
                 key={member.name}
-                className="h-[250px] w-[250px] overflow-hidden rounded-2xl bg-white text-[#17243b]"
+                className="h-62.5 w-62.5 overflow-hidden rounded-2xl bg-white text-[#17243b]"
               >
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="h-[165px] w-full object-cover"
+                  className="h-41.25 w-full object-cover"
                 />
                 <div className="flex flex-col items-center px-2 py-1.5">
                   <h3 className="font-semibold">{member.name}</h3>

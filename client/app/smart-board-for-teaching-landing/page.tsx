@@ -21,15 +21,45 @@ import {
 
 const containerClass = "box-border mx-auto w-full max-w-[1280px] px-5";
 const statsStyles = `
-.smart-board-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.smart-board-stats-item::after { content: ""; position: absolute; top: 28px; right: 0; width: 1px; height: calc(100% - 56px); background: #d8d8d8; }
-.smart-board-stats-item::before { content: ""; position: absolute; bottom: 0; left: 24px; width: calc(100% - 48px); height: 1px; background: #d8d8d8; }
-.smart-board-stats-item:nth-child(2n)::after, .smart-board-stats-item:nth-last-child(-n + 2)::before { display: none; }
+.smart-board-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.smart-board-stats-item::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  right: 0;
+  width: 1px;
+  height: calc(100% - 56px);
+  background: #d8d8d8;
+}
+.smart-board-stats-item::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  width: calc(100% - 48px);
+  height: 1px;
+  background: #d8d8d8;
+}
+.smart-board-stats-item:nth-child(2n)::after,
+.smart-board-stats-item:nth-last-child(-n + 2)::before {
+  display: none;
+}
 @media (min-width: 1024px) {
-  .smart-board-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .smart-board-stats-item:nth-child(2n)::after { display: block; }
-  .smart-board-stats-item:nth-child(4n)::after, .smart-board-stats-item:nth-last-child(-n + 4)::before { display: none; }
-}`;
+  .smart-board-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .smart-board-stats-item:nth-child(2n)::after {
+    display: block;
+  }
+  .smart-board-stats-item:nth-child(4n)::after,
+  .smart-board-stats-item:nth-last-child(-n + 4)::before {
+    display: none;
+  }
+}
+`;
 
 const solutions = [
   {
@@ -269,7 +299,7 @@ export default function Page() {
           A smart board is more than a display. It brings teaching materials,
           presentations and interactive activities together on one screen.
         </p>
-        <div className="mt-9 flex aspect-video max-h-[580px] items-center justify-center overflow-hidden rounded-3xl border border-[#d9e3f2] bg-[#eaf0fa] px-5 text-center">
+        <div className="mt-9 flex aspect-video max-h-145 items-center justify-center overflow-hidden rounded-3xl border border-[#d9e3f2] bg-[#eaf0fa] px-5 text-center">
           <div>
             <span
               aria-hidden="true"
@@ -325,7 +355,7 @@ export default function Page() {
                 return (
                   <article
                     key={feature.title}
-                    className="flex gap-4 border-t border-white/15 px-2 py-6 first:border-t-0 md:px-5 md:[&:nth-child(2)]:border-t-0 md:[&:nth-child(odd)]:border-r md:[&:nth-child(odd)]:border-white/15"
+                    className="flex gap-4 border-t border-white/15 px-2 py-6 first:border-t-0 md:px-5 md:nth-2:border-t-0 md:odd:border-r md:odd:border-white/15"
                   >
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#ff6870]">
                       <Icon size={23} strokeWidth={1.8} aria-hidden="true" />
@@ -375,7 +405,7 @@ export default function Page() {
             Tell us about your classroom, institution or meeting space. Our team
             can help you explore a suitable smart board setup.
           </p>
-          <div className="mx-auto mt-8 grid max-w-[520px] justify-items-center gap-5 sm:grid-cols-2">
+          <div className="mx-auto mt-8 grid max-w-130 justify-items-center gap-5 sm:grid-cols-2">
             {[
               {
                 image: "/team/cops.png",
@@ -390,13 +420,13 @@ export default function Page() {
             ].map((member) => (
               <article
                 key={member.name}
-                className="h-[250px] w-[250px] overflow-hidden rounded-2xl bg-white text-[#17243b] shadow-lg"
+                className="h-62.5 w-62.5 overflow-hidden rounded-2xl bg-white text-[#17243b] shadow-lg"
               >
                 <img
                   src={member.image}
                   alt={member.name}
                   loading="lazy"
-                  className="h-[165px] w-full object-cover object-center"
+                  className="h-41.25 w-full object-cover object-center"
                 />
                 <div className="flex flex-col items-center px-2 py-1.5">
                   <h3 className="text-base font-semibold leading-5">
@@ -469,7 +499,7 @@ export default function Page() {
             {reasons.map((item) => (
               <article
                 key={item.title}
-                className="group relative flex min-h-[190px] gap-4 overflow-hidden rounded-2xl border border-[#dfe6f1] bg-[#f8faff] p-5 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_20px_60px_rgba(22,22,22,0.07)]"
+                className="group relative flex min-h-47.5 gap-4 overflow-hidden rounded-2xl border border-[#dfe6f1] bg-[#f8faff] p-5 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_20px_60px_rgba(22,22,22,0.07)]"
               >
                 <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-[#193175]/[0.07] transition duration-300 group-hover:scale-125" />
                 <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#dbe3f0] bg-white">
@@ -488,7 +518,7 @@ export default function Page() {
                     {item.description}
                   </p>
                 </div>
-                <span className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#193175] transition-all duration-500 group-hover:w-full" />
+                <span className="absolute bottom-0 left-0 h-0.75 w-0 bg-[#193175] transition-all duration-500 group-hover:w-full" />
               </article>
             ))}
           </div>
@@ -554,7 +584,6 @@ export default function Page() {
     </main>
   );
 }
-
 const stats = [
   {
     value: 14,
@@ -598,17 +627,17 @@ function SmartBoardStats() {
           {stats.map((item) => (
             <div
               key={item.label}
-              className={`${"smart-board-stats-item"} relative flex min-h-[205px] flex-col items-center px-4 pb-8 pt-8 text-center md:min-h-[225px] md:pb-10 md:pt-9 lg:min-h-[235px]`}
+              className={`${"smart-board-stats-item"} relative flex min-h-51.25 flex-col items-center px-4 pb-8 pt-8 text-center md:min-h-56.25 md:pb-10 md:pt-9 lg:min-h-58.75`}
             >
               <div className="flex items-start justify-center">
                 <span className="text-[44px] font-medium leading-none tracking-[-2px] text-[#193175] md:text-[50px] lg:text-[52px]">
                   {item.value}
                 </span>
-                <span className="ml-[2px] text-[27px] font-medium leading-none text-[#193175] md:text-[31px]">
+                <span className="ml-0.5 text-[27px] font-medium leading-none text-[#193175] md:text-[31px]">
                   +
                 </span>
               </div>
-              <p className="mt-12 max-w-[260px] text-[15px] font-medium leading-[1.4] tracking-[-0.3px] text-[#555555] md:mt-14 md:text-[17px] lg:text-[18px]">
+              <p className="mt-12 max-w-65 text-[15px] font-medium leading-[1.4] tracking-[-0.3px] text-[#555555] md:mt-14 md:text-[17px] lg:text-[18px]">
                 {item.label}
               </p>
               <p className="mt-2 text-sm text-[#616161] md:text-base">
@@ -734,7 +763,7 @@ function SmartBoardProducts() {
           {products.map((product) => (
             <article
               key={product.model}
-              className="flex h-[400px] flex-col overflow-hidden rounded-3xl border border-[#dfe6f1] bg-white shadow-sm"
+              className="flex h-100 flex-col overflow-hidden rounded-3xl border border-[#dfe6f1] bg-white shadow-sm"
             >
               <div className="relative h-64 shrink-0 overflow-hidden bg-[#eef3fb]">
                 {product.model === "I8601" && (
@@ -787,7 +816,7 @@ function SmartBoardProducts() {
         onClick={(event) => {
           if (event.target === dialogRef.current) dialogRef.current?.close();
         }}
-        className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-y-auto bg-white p-0 backdrop:bg-[#091633]/75"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-white p-0 backdrop:bg-[#091633]/75"
       >
         <div className="relative min-h-full">
           <button
@@ -798,7 +827,7 @@ function SmartBoardProducts() {
           >
             ×
           </button>
-          <div className="grid min-h-[100dvh] lg:grid-cols-[minmax(0,1.3fr)_minmax(360px,0.7fr)]">
+          <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1.3fr)_minmax(360px,0.7fr)]">
             <div className="bg-[#f6f8fc] px-5 py-8 text-[#17243b] md:px-10 lg:px-12 lg:py-10">
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#31569c]">
                 Model {selected.model}
@@ -807,7 +836,7 @@ function SmartBoardProducts() {
                 {selected.size} Teaching Panel
               </h2>
               <div className="mt-7 grid gap-6 sm:grid-cols-[minmax(0,500px)_minmax(0,1fr)] sm:items-start">
-                <div className="flex h-[300px] w-full max-w-[500px] items-center justify-center overflow-hidden rounded-2xl bg-white">
+                <div className="flex h-75 w-full max-w-125 items-center justify-center overflow-hidden rounded-2xl bg-white">
                   <img
                     src={
                       selected.model === "I8601"
