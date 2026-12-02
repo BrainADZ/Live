@@ -1,21 +1,27 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
-import type { Metadata } from "next";
+import { useEffect, useRef, useState } from "react";
 import ERPLocations from "@/app/erp-landing/ERPLocations";
 import ProductClientCarousel from "@/components/ProductClientCarousel";
 import SmartBoardEnquiryForm, { SmartBoardAboutPopup } from "@/components/SmartBoardEnquiryForm";
 import SmartBoardHeroCarousel from "@/components/SmartBoardHeroCarousel";
-import SmartBoardStats from "./SmartBoardStats";
 import ContactEnquiryPopup from "@/components/ContactEnquiryPopup";
-import SmartBoardProducts from "./SmartBoardProducts";
-import layout from "./SmartBoardLayout.module.css";
 import ProductSectionNav from "@/components/ProductSectionNav";
 import { BookOpenText, Presentation, ListChecks, CirclePlay, Calculator, Clapperboard } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Smart Board for Teaching | BrainADZ Live",
-  description: "Interactive smart boards for classrooms, meeting spaces and smarter collaboration.",
-  alternates: { canonical: "/smart-board-for-teaching-landing" },
-};
+
+const containerClass = "box-border mx-auto w-full max-w-[1280px] px-5";
+const statsStyles = `
+.smart-board-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.smart-board-stats-item::after { content: ""; position: absolute; top: 28px; right: 0; width: 1px; height: calc(100% - 56px); background: #d8d8d8; }
+.smart-board-stats-item::before { content: ""; position: absolute; bottom: 0; left: 24px; width: calc(100% - 48px); height: 1px; background: #d8d8d8; }
+.smart-board-stats-item:nth-child(2n)::after, .smart-board-stats-item:nth-last-child(-n + 2)::before { display: none; }
+@media (min-width: 1024px) {
+  .smart-board-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .smart-board-stats-item:nth-child(2n)::after { display: block; }
+  .smart-board-stats-item:nth-child(4n)::after, .smart-board-stats-item:nth-last-child(-n + 4)::before { display: none; }
+}`;
 
 const solutions = [
   { title: "Smart Board for Classroom", description: "Make classroom teaching more interactive with digital lessons, annotations and visual presentations.", icon: "/signage-products/smart-classrooms.svg" },
@@ -79,12 +85,18 @@ const faqs = [
 export default function Page() {
   return (
     <main className="bg-white text-[#17243b]">
-      <ProductSectionNav items={sectionLinks} quoteHref="#hero-enquiry" />
+      <style dangerouslySetInnerHTML={{ __html: statsStyles }} />
+      <title>Smart Board for Teaching | BrainADZ Live</title>
+      <meta name="description" content="Interactive smart boards for classrooms, meeting spaces and smarter collaboration." />
+      <link rel="canonical" href="/smart-board-for-teaching-landing" />
+      <div className="sticky top-0 z-50">
+        <ProductSectionNav items={sectionLinks} quoteHref="#hero-enquiry" quoteButtonClassName="bg-[#ed2027] hover:bg-[#c91921]" />
+      </div>
 
       {/* 1. Hero */}
       <section id="home" className="relative isolate overflow-hidden py-14 md:py-20">
         <SmartBoardHeroCarousel />
-        <div className={`${layout.container} relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16`}>
+        <div className={`${containerClass} relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16`}>
           <div className="text-white">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#a9c6ff]">Interactive Display Solutions</p>
             <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[clamp(3rem,4.5vw,4.6rem)]">
@@ -93,16 +105,13 @@ export default function Page() {
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/90">
               Upgrade your classrooms and meeting spaces with interactive smart boards designed for better teaching, seamless presentations and smarter collaboration.
             </p>
-            <a href="#hero-enquiry" className="mt-8 inline-flex rounded-full bg-[#ed2027] px-7 py-3.5 font-semibold text-white hover:bg-[#c91921]">
-              Get a Free Quote
-            </a>
           </div>
           <SmartBoardEnquiryForm id="hero-enquiry" heading="Let's Find the Right Smart Board for Your Space" buttonText="Submit Enquiry" />
         </div>
       </section>
 
       {/* 2. About us */}
-      <section id="about-us" className={`${layout.container} grid items-center gap-10 py-20 lg:grid-cols-2 lg:gap-16`}>
+      <section id="about-us" className={`${containerClass} grid items-center gap-10 py-20 lg:grid-cols-2 lg:gap-16`}>
         <div>
           <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">About Us</p></div>
           <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-5xl">Making Digital Communication More Interactive</h2>
@@ -126,7 +135,7 @@ export default function Page() {
       <div id="numbers-that-matter"><SmartBoardStats /></div>
 
       {/* 4. Product video */}
-      <section id="product-video" className={`${layout.container} py-20`}>
+      <section id="product-video" className={`${containerClass} py-20`}>
         <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">See the smart board in action</p></div>
         <h2 className="max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">
           See How an Interactive Smart Board Changes the Learning Experience
@@ -145,7 +154,7 @@ export default function Page() {
 
       {/* 5. AI teaching tools */}
       <section id="ai-teaching-tools" className="bg-white py-16 md:py-20">
-        <div className={layout.container}>
+        <div className={containerClass}>
           <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">AI Teaching Tools</p></div>
           <h2 className="max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">Smarter teaching, simplified by AI</h2>
           <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
@@ -180,9 +189,9 @@ export default function Page() {
       <SmartBoardProducts />
 
       {/* 6. Clients and experts */}
-      <div id="trusted-partnerships"><ProductClientCarousel heading="Trusted by Businesses and Institutions" contentClassName={layout.container} landingPage /></div>
+      <div id="trusted-partnerships"><ProductClientCarousel heading="Trusted by Businesses and Institutions" contentClassName={containerClass} landingPage /></div>
       <section id="talk-to-experts" className="scroll-mt-20 bg-[#193175] py-12 text-white md:py-14">
-        <div className={layout.container}>
+        <div className={containerClass}>
           <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#b9ccff]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#b9ccff]">Our team is here to help</p></div>
           <h2 className="text-3xl font-semibold leading-tight md:text-5xl">Talk To Our Experts</h2>
           <p className="mt-4 max-w-3xl text-base leading-7 text-white/80 md:text-lg">
@@ -207,7 +216,7 @@ export default function Page() {
       </section>
 
       {/* 6. Solutions */}
-      <section id="solutions" className={`${layout.container} py-20`}>
+      <section id="solutions" className={`${containerClass} py-20`}>
         <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">Where smart boards work</p></div>
         <h2 className="text-3xl font-semibold leading-tight md:text-5xl">Our Solutions and Applications</h2>
         <div className="mt-9 grid gap-5 sm:grid-cols-2">
@@ -225,7 +234,7 @@ export default function Page() {
 
       {/* 7. Why choose us */}
       <section id="why-choose-us" className="bg-white py-20 text-[#161616]">
-        <div className={layout.container}>
+        <div className={containerClass}>
           <div className="mb-10">
             <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">Why Choose BrainADZ Live</p></div>
             <h2 className="max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">
@@ -257,7 +266,7 @@ export default function Page() {
       </section>
 
       {/* 8. FAQs and lower form */}
-      <section id="faqs" className={`${layout.container} grid gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr]`}>
+      <section id="faqs" className={`${containerClass} grid gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr]`}>
         <div>
           <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">Common questions</p></div>
           <h2 className="text-3xl font-semibold leading-tight md:text-5xl">Frequently Asked Questions</h2>
@@ -281,8 +290,171 @@ export default function Page() {
 
       {/* 9. Presence */}
       <footer id="our-global-presence" aria-label="Our presence" className="bg-white text-[#111]">
-        <ERPLocations contentClassName={layout.container} landingPage />
+        <ERPLocations contentClassName={containerClass} landingPage />
       </footer>
     </main>
+  );
+}
+
+﻿
+const stats = [
+  { value: 14, label: "Years of Experience", description: "In digital display solutions" },
+  { value: 500, label: "Clients Served", description: "Across different industries" },
+  { value: 1000, label: "Projects Completed", description: "Across various applications" },
+  { value: 20, label: "Product Solutions", description: "For modern spaces" },
+];
+
+function SmartBoardStats() {
+  return (
+    <section className="bg-white py-20 text-[#161616]">
+      <div className={containerClass}>
+        <div className="mb-10">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="h-px w-10 bg-[#193175]" />
+            <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">Numbers That Matter</p>
+          </div>
+          <h2 className="max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">
+            Creating Measurable Impact through <span className="text-[#193175]">Technology</span>
+          </h2>
+          <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
+            Our numbers reflect practical technology, reliable execution, and the long-term value we create for modern businesses.
+          </p>
+        </div>
+        <div className={`${"smart-board-stats-grid"} bg-white`}>
+          {stats.map((item) => (
+            <div key={item.label} className={`${"smart-board-stats-item"} relative flex min-h-[205px] flex-col items-center px-4 pb-8 pt-8 text-center md:min-h-[225px] md:pb-10 md:pt-9 lg:min-h-[235px]`}>
+              <div className="flex items-start justify-center">
+                <span className="text-[44px] font-medium leading-none tracking-[-2px] text-[#193175] md:text-[50px] lg:text-[52px]">{item.value}</span>
+                <span className="ml-[2px] text-[27px] font-medium leading-none text-[#193175] md:text-[31px]">+</span>
+              </div>
+              <p className="mt-12 max-w-[260px] text-[15px] font-medium leading-[1.4] tracking-[-0.3px] text-[#555555] md:mt-14 md:text-[17px] lg:text-[18px]">
+                {item.label}
+              </p>
+              <p className="mt-2 text-sm text-[#616161] md:text-base">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+const products = [
+  { size: '65"', model: "I6501", power: "Max 280W", weight: "56 kg", image: "/landing-page/SmartBoard.webp" },
+  { size: '75"', model: "I7501", power: "Max 350W", weight: "68 kg", image: "/landing-page/SmartBoard1.webp" },
+  { size: '86"', model: "I8601", power: "Max 450W", weight: "98 kg", image: "/landing-page/SmartBoard2.webp" },
+];
+
+const features = [
+  "4K UHD display with 178° viewing angle",
+  "IR touch for finger and passive stylus input",
+  "Up to 50 touch points on Android",
+  "Android 16 with 8 GB RAM and 128 GB storage",
+  "Wireless connection with Wi-Fi 6 and Bluetooth 5.4",
+];
+
+const specificationGroups = [
+  { title: "Display", rows: [["Resolution", "3840 × 2160 (4K UHD)"], ["Aspect ratio", "16:9"], ["Brightness", "450 cd/m²"], ["Viewing angle", "178°"], ["Colours", "1.07 billion"], ["Surface", "4 mm anti-glare glass"]] },
+  { title: "Touch & audio", rows: [["Touch technology", "IR touch"], ["Touch points", "40 on Windows; 50 on Android"], ["Touch accuracy", "±2 mm on Windows"], ["Input", "Finger or passive stylus"], ["Response time", "<5 ms"], ["Speakers", "20W × 2"]] },
+  { title: "System & connection", rows: [["Operating system", "Android 16"], ["Chipset", "RK 3576"], ["Memory", "8 GB RAM / 128 GB storage"], ["Wireless", "Wi-Fi 6, Bluetooth 5.4"], ["Ports", "HDMI, USB, USB-C, LAN and audio"], ["OPS", "Supported"], ["NFC", "Supported"]] },
+];
+
+function SmartBoardProducts() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [selected, setSelected] = useState(products[0]);
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+    };
+  }, [isOpen]);
+
+  function openProduct(product: (typeof products)[number]) {
+    setSelected(product);
+    dialogRef.current?.showModal();
+    setIsOpen(true);
+  }
+
+  return (
+    <section id="explore-products" className="bg-[#f6f8fc] py-20">
+      <div className={containerClass}>
+        <div className="mb-4 flex items-center gap-3"><span className="h-px w-10 bg-[#193175]" /><p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">Explore Products</p></div>
+        <h2 className="text-3xl font-semibold leading-tight md:text-5xl">Find the Right Teaching Panel</h2>
+        <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">Explore three screen sizes for classrooms, training spaces and meeting rooms.</p>
+        <div className="mt-9 grid gap-6 md:grid-cols-3">
+          {products.map((product) => (
+            <article key={product.model} className="flex h-[400px] flex-col overflow-hidden rounded-3xl border border-[#dfe6f1] bg-white shadow-sm">
+              <div className="relative h-64 shrink-0 overflow-hidden bg-[#eef3fb]">
+                {product.model === "I8601" && (
+                  <img src={product.image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl" />
+                )}
+                <img src={product.image} alt={`${product.size} interactive teaching panel`} loading="lazy" className={`relative block h-full w-full object-center ${product.model === "I8601" ? "object-contain" : "object-cover"}`} />
+              </div>
+              <div className="flex flex-1 flex-col justify-center p-4">
+                <p className="text-sm font-semibold text-[#31569c]">Model {product.model}</p>
+                <div className="mt-1 flex items-center justify-between gap-3">
+                  <h3 className="text-xl font-semibold leading-tight sm:text-2xl">{product.size} Teaching Panel</h3>
+                  <button type="button" onClick={() => openProduct(product)} className="shrink-0 rounded-full bg-[#193175] px-4 py-2 text-sm font-semibold text-white hover:bg-[#284b9a]">Explore</button>
+                </div>
+                <p className="mt-1.5 text-sm leading-5 text-slate-600">4K UHD display · Android 16 · IR touch</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <dialog ref={dialogRef} onClose={() => setIsOpen(false)} onClick={(event) => { if (event.target === dialogRef.current) dialogRef.current?.close(); }} className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-y-auto bg-white p-0 backdrop:bg-[#091633]/75">
+        <div className="relative min-h-full">
+          <button type="button" aria-label="Close product details" onClick={() => dialogRef.current?.close()} className="fixed right-5 top-5 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-2xl text-[#193175] shadow-md">×</button>
+          <div className="grid min-h-[100dvh] lg:grid-cols-[minmax(0,1.3fr)_minmax(360px,0.7fr)]">
+            <div className="bg-[#f6f8fc] px-5 py-8 text-[#17243b] md:px-10 lg:px-12 lg:py-10">
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#31569c]">Model {selected.model}</p>
+              <h2 className="mt-2 text-3xl font-semibold md:text-4xl">{selected.size} Teaching Panel</h2>
+              <div className="mt-7 grid gap-6 sm:grid-cols-[minmax(0,500px)_minmax(0,1fr)] sm:items-start">
+                <div className="flex h-[300px] w-full max-w-[500px] items-center justify-center overflow-hidden rounded-2xl bg-white">
+                  <img src={selected.model === "I8601" ? "/landing-page/SmartBoard1.webp" : selected.image} alt={`${selected.size} interactive teaching panel`} className="h-full w-full object-contain" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold">Key Features</h3>
+                  <ul className="mt-3 space-y-2.5 text-sm leading-6 text-slate-700 md:text-base">
+                    {features.map((feature) => <li key={feature} className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#193175]">✓</span>{feature}</li>)}
+                  </ul>
+                </div>
+              </div>
+              <h3 className="mt-9 text-2xl font-semibold">Specifications</h3>
+              <div className="mt-4 grid gap-5 md:grid-cols-2">
+                {specificationGroups.map((group) => (
+                  <section key={group.title} className="rounded-2xl border border-[#dfe6f1] bg-white p-5">
+                    <h4 className="font-semibold text-[#193175]">{group.title}</h4>
+                    <dl className="mt-3 divide-y divide-slate-200 text-sm">
+                      {group.rows.map(([label, value]) => <div key={label} className="grid grid-cols-[38%_1fr] gap-2 py-2"><dt className="text-slate-600">{label}</dt><dd className="font-medium">{value}</dd></div>)}
+                    </dl>
+                  </section>
+                ))}
+                <section className="rounded-2xl border border-[#dfe6f1] bg-white p-5">
+                  <h4 className="font-semibold text-[#193175]">Product Details</h4>
+                  <dl className="mt-3 divide-y divide-slate-200 text-sm">
+                    {[["Screen size", selected.size], ["Model", selected.model], ["Maximum power", selected.power], ["Gross weight", selected.weight], ["Warranty", "3 years"], ["Camera & mic", "Optional"]].map(([label, value]) => <div key={label} className="grid grid-cols-[38%_1fr] gap-2 py-2"><dt className="text-slate-600">{label}</dt><dd className="font-medium">{value}</dd></div>)}
+                  </dl>
+                </section>
+              </div>
+            </div>
+            <div className="bg-white px-5 py-20 md:px-9 lg:px-7 lg:py-28">
+              <div className="lg:sticky lg:top-20">
+                <SmartBoardEnquiryForm key={selected.model} heading={`Enquire About the ${selected.size} Panel`} subtext={`Model ${selected.model} selected. Tell us about your space.`} buttonText="Submit Enquiry" productVariant={`${selected.size} Teaching Panel (${selected.model})`} compact />
+              </div>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </section>
   );
 }

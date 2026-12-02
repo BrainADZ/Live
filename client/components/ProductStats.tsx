@@ -1,5 +1,5 @@
-﻿import styles from "./SmartBoardStats.module.css";
-import layout from "./SmartBoardLayout.module.css";
+﻿import styles from "./ProductStats.module.css";
+import layout from "./ProductLayout.module.css";
 
 const stats = [
   { value: 14, label: "Years of Experience", description: "In digital display solutions" },

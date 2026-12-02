@@ -1,9 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
-import layout from "@/app/smart-board-for-teaching-landing/SmartBoardLayout.module.css";
+import layout from "@/components/ProductLayout.module.css";
 
 type NavItem = { label: string; href: string };
 
-export default function ProductSectionNav({ items, quoteHref }: { items: NavItem[]; quoteHref: string }) {
+export default function ProductSectionNav({ items, quoteHref, quoteButtonClassName = "bg-[#193175] hover:bg-[#284b9a]" }: { items: NavItem[]; quoteHref: string; quoteButtonClassName?: string }) {
   return (
     <header className="relative z-10 border-b border-slate-200 bg-white">
       <div className={`${layout.container} flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 lg:flex-nowrap`}>
@@ -16,7 +16,7 @@ export default function ProductSectionNav({ items, quoteHref }: { items: NavItem
               </a>
             ))}
           </nav>
-          <a href={quoteHref} className="shrink-0 rounded-full bg-[#193175] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#284b9a] sm:px-5 sm:py-3 sm:text-sm">
+          <a href={quoteHref} className={`shrink-0 rounded-full px-4 py-2.5 text-xs font-semibold text-white transition-colors sm:px-5 sm:py-3 sm:text-sm ${quoteButtonClassName}`}>
             Get a Free Quote
           </a>
         </div>
