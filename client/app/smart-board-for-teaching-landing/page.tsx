@@ -334,7 +334,7 @@ export default function Page() {
             aria-label="Smart Board for Teaching product video"
             className="h-full w-full object-contain"
           >
-            <source src="/landing-page/SmartBoard.webm" type="video/webm" />
+            <source src="/landing-page/SmartTeaching.webm" type="video/webm" />
             Your browser does not support this video.
           </video>
         </div>
