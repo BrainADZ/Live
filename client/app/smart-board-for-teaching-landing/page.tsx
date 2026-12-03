@@ -190,6 +190,30 @@ const faqs = [
 ];
 
 export default function Page() {
+  const productVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = productVideoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
+  }, []);
+
   return (
     <main className="bg-white text-[#17243b]">
       <style dangerouslySetInnerHTML={{ __html: statsStyles }} />
@@ -299,21 +323,20 @@ export default function Page() {
           A smart board is more than a display. It brings teaching materials,
           presentations and interactive activities together on one screen.
         </p>
-        <div className="mt-9 flex aspect-video max-h-145 items-center justify-center overflow-hidden rounded-3xl border border-[#d9e3f2] bg-[#eaf0fa] px-5 text-center">
-          <div>
-            <span
-              aria-hidden="true"
-              className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#193175] text-3xl text-white"
-            >
-              ▶
-            </span>
-            <p className="mt-5 text-xl font-semibold">
-              Smart board product video
-            </p>
-            <p className="mt-2 text-slate-600">
-              Video will appear here when it is ready.
-            </p>
-          </div>
+        <div className="mt-9 aspect-video max-h-145 overflow-hidden rounded-3xl border border-[#d9e3f2] bg-[#102654]">
+          <video
+            ref={productVideoRef}
+            controls
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="Smart Board for Teaching product video"
+            className="h-full w-full object-contain"
+          >
+            <source src="/landing-page/SmartBoard.webm" type="video/webm" />
+            Your browser does not support this video.
+          </video>
         </div>
       </section>
 
