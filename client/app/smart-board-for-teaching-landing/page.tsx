@@ -194,22 +194,35 @@ export default function Page() {
 
   useEffect(() => {
     const video = productVideoRef.current;
-    if (!video) return;
+    const section = video?.closest("section");
+    if (!video || !section) return;
+
+    let isVisible = false;
+    const playWhenReady = () => {
+      if (isVisible && document.visibilityState === "visible" && video.paused) {
+        void video.play().catch(() => {});
+      }
+    };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          void video.play().catch(() => {});
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          playWhenReady();
         } else {
           video.pause();
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0.1 },
     );
 
-    observer.observe(video);
+    observer.observe(section);
+    video.addEventListener("canplay", playWhenReady);
+    document.addEventListener("visibilitychange", playWhenReady);
     return () => {
       observer.disconnect();
+      video.removeEventListener("canplay", playWhenReady);
+      document.removeEventListener("visibilitychange", playWhenReady);
       video.pause();
     };
   }, []);
@@ -330,7 +343,8 @@ export default function Page() {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
+            poster="/landing-page/SmartTeachingBoard.webp"
             aria-label="Smart Board for Teaching product video"
             className="h-full w-full object-contain"
           >
