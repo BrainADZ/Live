@@ -66,7 +66,7 @@ function setup({ rejectRecipient = false, thirdRecipient = "social@example.test"
   }, {
     FormData: class { constructor(fields) { this.fields = fields; } get(key) { return this.fields[key]; } },
     window: { location: {
-      href: "https://brainadzlive.com/smart-board-for-teaching",
+      href: "https://brainadzlive.com/smart-board-for-teaching-landing",
       assign: (url) => redirects.push(url),
     } },
     fetch: async (url, options) => {
@@ -102,10 +102,10 @@ test("smart board enquiry emails all three configured recipients with the page's
   assert.equal(flow.sent[0].replyTo, fields.email);
   for (const detail of ["Teacher &lt;One&gt;", fields.company, fields.email,
     fields.phone, "Smart Board for Teaching", "Requirement: School", fields.message,
-    "https://brainadzlive.com/smart-board-for-teaching"]) {
+    "https://brainadzlive.com/smart-board-for-teaching-landing"]) {
     assert.ok(flow.sent[0].html.includes(detail), detail);
   }
-  assert.deepEqual(flow.redirects, ["/smart-board-for-teaching/thank-you"]);
+  assert.deepEqual(flow.redirects, ["/smart-board-for-teaching-landing/thank-you"]);
   assert.deepEqual(flow.errors, []);
 });
 
