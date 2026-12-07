@@ -7,7 +7,7 @@ import CtaSection from "@/components/home/CTA";
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
-import { useState, type SVGProps } from "react";
+import { useState, type FormEvent, type SVGProps } from "react";
 import PopupForm from "@/components/PopupForm";
 
 type IconProps = SVGProps<SVGSVGElement>;
@@ -210,6 +210,29 @@ const serviceOptions = [
 
 export default function CareerPage() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [applicationStatus, setApplicationStatus] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  async function handleApplication(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setApplicationStatus("");
+    setSubmitting(true);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    const portfolio = String(form.get("portfolioUrl") || "").trim();
+    const message = String(form.get("message") || "").trim();
+    if (portfolio) form.set("message", `${message}\nPortfolio: ${portfolio}`.trim());
+    form.delete("portfolioUrl");
+    try {
+      const response = await fetch("/api/career-application", { method: "POST", body: form });
+      if (!response.ok) throw new Error("Could not submit application");
+      formElement.reset();
+      setApplicationStatus("Application submitted successfully.");
+    } catch {
+      setApplicationStatus("Application could not be submitted. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
   return (
     <main className="bg-white text-[#161616]">
       {/* HERO */}
@@ -555,7 +578,7 @@ export default function CareerPage() {
               </div>
 
               <form
-                onSubmit={(event) => event.preventDefault()}
+                onSubmit={handleApplication}
                 className="grid grid-cols-1 gap-5 md:grid-cols-2"
               >
                 <div>
@@ -563,7 +586,7 @@ export default function CareerPage() {
                     Full Name *
                   </label>
 
-                  <input
+                  <input name="fullName" required
                     type="text"
                     placeholder="Enter your full name"
                     className="h-13.5 w-full rounded-md border border-[#dfe6f1] bg-[#f8faff] px-4 text-[15px] font-light text-[#262626] outline-none transition placeholder:text-[#8d8d8d] focus:border-[#193175] focus:bg-white"
@@ -575,7 +598,7 @@ export default function CareerPage() {
                     Email Address *
                   </label>
 
-                  <input
+                  <input name="email" required
                     type="email"
                     placeholder="your@email.com"
                     className="h-13.5 w-full rounded-md border border-[#dfe6f1] bg-[#f8faff] px-4 text-[15px] font-light text-[#262626] outline-none transition placeholder:text-[#8d8d8d] focus:border-[#193175] focus:bg-white"
@@ -587,7 +610,7 @@ export default function CareerPage() {
                     Phone Number
                   </label>
 
-                  <input
+                  <input name="phone" required
                     type="tel"
                     placeholder="+91 00000 00000"
                     className="h-13.5 w-full rounded-md border border-[#dfe6f1] bg-[#f8faff] px-4 text-[15px] font-light text-[#262626] outline-none transition placeholder:text-[#8d8d8d] focus:border-[#193175] focus:bg-white"
@@ -599,7 +622,7 @@ export default function CareerPage() {
                     Current Location
                   </label>
 
-                  <input
+                  <input name="location"
                     type="text"
                     placeholder="City, State"
                     className="h-13.5 w-full rounded-md border border-[#dfe6f1] bg-[#f8faff] px-4 text-[15px] font-light text-[#262626] outline-none transition placeholder:text-[#8d8d8d] focus:border-[#193175] focus:bg-white"
@@ -611,7 +634,7 @@ export default function CareerPage() {
                     Role Interested In *
                   </label>
 
-                  <select
+                  <select name="jobTitle" required
                     defaultValue=""
                     className="h-13.5 w-full rounded-md border border-[#dfe6f1] bg-[#f8faff] px-4 text-[15px] font-light text-[#262626] outline-none transition focus:border-[#193175] focus:bg-white"
                   >
@@ -632,7 +655,7 @@ export default function CareerPage() {
                     Experience
                   </label>
 
-                  <select
+                  <select name="experience"
                     defaultValue=""
                     className="h-13.5 w-full rounded-md border border-[#dfe6f1] bg-[#f8faff] px-4 text-[15px] font-light text-[#262626] outline-none transition focus:border-[#193175] focus:bg-white"
                   >
@@ -651,7 +674,7 @@ export default function CareerPage() {
                     Resume Link *
                   </label>
 
-                  <input
+                  <input name="resumeUrl" required
                     type="url"
                     placeholder="Google Drive / LinkedIn resume link"
                     className="h-13.5 w-full rounded-md border border-[#dfe6f1] bg-[#f8faff] px-4 text-[15px] font-light text-[#262626] outline-none transition placeholder:text-[#8d8d8d] focus:border-[#193175] focus:bg-white"
@@ -663,7 +686,7 @@ export default function CareerPage() {
                     Portfolio / GitHub Link
                   </label>
 
-                  <input
+                  <input name="portfolioUrl"
                     type="url"
                     placeholder="Portfolio, GitHub, Behance or LinkedIn"
                     className="h-13.5 w-full rounded-md border border-[#dfe6f1] bg-[#f8faff] px-4 text-[15px] font-light text-[#262626] outline-none transition placeholder:text-[#8d8d8d] focus:border-[#193175] focus:bg-white"
@@ -675,7 +698,7 @@ export default function CareerPage() {
                     Tell us about your interest in this role
                   </label>
 
-                  <textarea
+                  <textarea name="message"
                     rows={6}
                     placeholder="Tell us about your relevant skills, work and why this role interests you..."
                     className="w-full resize-none rounded-md border border-[#dfe6f1] bg-[#f8faff] px-4 py-4 text-[15px] font-light text-[#262626] outline-none transition placeholder:text-[#8d8d8d] focus:border-[#193175] focus:bg-white"
@@ -685,12 +708,14 @@ export default function CareerPage() {
                 <div className="md:col-span-2">
                   <button
                     type="submit"
+                    disabled={submitting}
                     className="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-md bg-[#193175] px-6 text-[16px] font-normal text-white shadow-[0_18px_42px_rgba(60,91,155,0.22)] transition-all duration-300 hover:bg-[#2f4a82] md:w-auto md:min-w-65"
                   >
                     <SendIcon className="h-5.25 w-5.25 transition-transform duration-300 group-hover:translate-x-1" />
                     Submit Application
                   </button>
                 </div>
+                {applicationStatus && <p className="md:col-span-2 text-sm" role="status">{applicationStatus}</p>}
               </form>
             </div>
           </div>
