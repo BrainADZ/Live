@@ -31,22 +31,22 @@ type SoftwarePageContent = {
 };
 
 // Add images to /public, then fill heroImage and images[].src below.
-// Add verified numbers as value: "120+" in stats when available.
+// The figures below describe the bundled demo, not visitor usage.
 
 const wayfinding: SoftwarePageContent = {
   name: "Wayfinding Software",
   eyebrow: "Wayezy Visitor Navigation",
   headline: "Help Visitors Discover and Navigate Your Venue",
   summary:
-    "Let visitors search stores, explore floors and follow directions from the kiosk or their own phone.",
+    "Help visitors find stores, explore three floors and follow directions from a kiosk or their own phone.",
   heroImage: "",
   demoUrl: "", // Add the Wayfinding Software demo link here when ready.
   overview:
-    "Wayezy combines a mall directory, multi-floor map and route guidance in a mobile experience. The same venue journey can begin at a kiosk and continue on a visitor's phone through a QR handoff.",
+    "Wayezy brings a searchable mall directory, interactive floor maps and route guidance together across kiosk and mobile views. Visitors can start at a kiosk, scan a QR code and continue on their phone. The bundled demo also includes an admin hub, member experience and sample venue content.",
   stats: [
-    { label: "Destinations listed" },
-    { label: "Directions requested" },
-    { label: "Offers viewed" },
+    { label: "Floors in the demo map", value: "3" },
+    { label: "Visitor languages", value: "2" },
+    { label: "Sample kiosk locations", value: "4" },
   ],
   images: [
     {
@@ -79,7 +79,7 @@ const wayfinding: SoftwarePageContent = {
     },
     {
       title: "Follow a route",
-      text: "Choose a destination and continue from a kiosk to a phone with a QR code.",
+      text: "Get floor-aware directions, choose a step-free route and continue from a kiosk to a phone with a QR code.",
     },
   ],
   modules: [
@@ -97,7 +97,15 @@ const wayfinding: SoftwarePageContent = {
     },
     {
       title: "Route Guidance",
-      text: "Select a destination and follow the route on the map with start and destination context.",
+      text: "Follow a route across floors with distance, time estimates and turn-by-turn steps. Choose a step-free route when needed.",
+    },
+    {
+      title: "Live Position and Rerouting",
+      text: "With a compatible native beacon setup, show the visitor's position and recalculate directions when they leave the route. A simulator is included for demos.",
+    },
+    {
+      title: "Spoken Directions",
+      text: "Hear route steps through the device's speech support while following the map.",
     },
     {
       title: "Kiosk-to-Phone QR",
@@ -109,15 +117,19 @@ const wayfinding: SoftwarePageContent = {
     },
     {
       title: "Offers and Wait Times",
-      text: "Surface live offers and restaurant wait-time information when connected venue data is available.",
+      text: "Show store offers, events, promotions and restaurant wait times. Connected deployments can share updates across devices.",
     },
     {
       title: "Language and Mobile App",
-      text: "Use the language control and install the web app on supported mobile browsers.",
+      text: "Switch the visitor interface between English and Hindi. Install the mobile web app on supported browsers and reopen cached pages offline.",
+    },
+    {
+      title: "Member Experience",
+      text: "Members can view their card and points, save favourite stores, see member offers and save a parking spot for directions back to their car. Sign-in is a browser-local demo in this repository.",
     },
     {
       title: "Admin Hub",
-      text: "In a server-backed setup, permitted venue and store users manage stores, offers, events, ads and restaurant wait times.",
+      text: "Manage stores, offers, events, kiosk ads and restaurant wait times. Shared updates and server-enforced admin access require a connected deployment.",
     },
   ],
   workflow: [
@@ -131,7 +143,7 @@ const wayfinding: SoftwarePageContent = {
     },
     {
       title: "Start directions",
-      text: "The map shows the route from the selected start point to the destination.",
+      text: "The map shows a floor-aware route from the selected start point, with step-free and spoken guidance options.",
     },
     {
       title: "Continue on a phone",
@@ -139,13 +151,13 @@ const wayfinding: SoftwarePageContent = {
     },
     {
       title: "Keep content current",
-      text: "Authorized teams update venue listings, offers, events and wait times through the admin workflow when a server is connected.",
+      text: "Venue teams update listings, offers, events, kiosk ads and wait times through the admin hub. A connected server shares those changes across devices.",
     },
   ],
   people: [
     {
       title: "Visitors",
-      text: "Find places and follow directions at the kiosk or on their own phone.",
+      text: "Find destinations, switch between English and Hindi, and follow map or spoken directions at a kiosk or on a phone.",
     },
     {
       title: "Stores and Restaurants",
@@ -170,6 +182,10 @@ const wayfinding: SoftwarePageContent = {
       text: "A QR handoff lets visitors continue a selected map or route on their own device.",
     },
     {
+      title: "Accessible Guidance",
+      text: "Step-free routing and optional spoken directions give visitors more ways to follow a route.",
+    },
+    {
       title: "Venue Content Controls",
       text: "The connected admin workflow supports updates to stores, offers, events and restaurant wait times.",
     },
@@ -189,10 +205,18 @@ const wayfinding: SoftwarePageContent = {
     },
     {
       q: "Does it work on mobile devices?",
-      a: "The interface is designed for mobile use and can be installed as a web app on supported browsers.",
+      a: "Yes. The interface is designed for phones, can be installed as a web app on supported browsers and can reopen cached pages offline after an initial visit.",
+    },
+    {
+      q: "Does it show a visitor's live location?",
+      a: "The app supports beacon-based positioning and rerouting when used with a compatible native beacon setup. The static web demo includes a location simulator; a browser alone does not provide that live beacon feed.",
+    },
+    {
+      q: "Are membership and one-time codes live in the demo?",
+      a: "The static build demonstrates member cards, favourites, points, offers and parking with browser-local data. Real one-time-code delivery and shared member accounts need a connected backend.",
     },
   ],
-  note: "The linked mobile-wayfinding repository is a static hosting build. Its bundled demo content is stored per browser; shared live admin updates require a connected server-backed deployment.",
+  note: "These numbers and examples describe the bundled demo, not live visitor activity. The linked repository is a static hosting build: demo data and membership stay in each browser. Shared updates, real one-time codes and server-enforced admin access require a connected backend; live beacon positioning also needs a compatible native integration.",
 };
 
 function ImageSlot({
@@ -319,16 +343,11 @@ export default function Page() {
               className="rounded-[14px] border border-[#e6eaf1] bg-white px-5 py-4 md:px-6"
             >
               <span className="text-[32px] font-medium leading-none text-[#193175]">
-                {stat.value || "?"}
+                {stat.value}
               </span>
               <p className="mt-2 text-[14px] leading-snug text-[#4e5666] md:text-[15px]">
                 {stat.label}
               </p>
-              {!stat.value && (
-                <p className="mt-1 text-[12px] text-[#8d8d8d]">
-                  Add your verified figure
-                </p>
-              )}
             </div>
           ))}
         </div>
