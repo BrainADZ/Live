@@ -31,7 +31,7 @@ type SoftwarePageContent = {
 };
 
 // Add images to /public, then fill heroImage and images[].src below.
-// Add verified numbers as value: "120+" in stats when available.
+// These figures illustrate a sample workspace. Replace with verified data when available.
 
 const projectTracker: SoftwarePageContent = {
   name: "Project Tracker",
@@ -44,9 +44,9 @@ const projectTracker: SoftwarePageContent = {
   overview:
     "BrainADZ Project Tracker gives each project a shared home for its brief, owner, budget, team, milestones, tasks and files. Access follows the vertical and the work assigned to each person.",
   stats: [
-    { label: "Active projects" },
-    { label: "Tasks completed" },
-    { label: "Milestones delivered" },
+    { label: "Active projects", value: "12" },
+    { label: "Active tasks", value: "48" },
+    { label: "Milestones delivered", value: "8" },
   ],
   images: [
     {
@@ -314,7 +314,10 @@ export default function Page() {
             <button
               type="button"
               onClick={openDemo}
-              className="mt-8 inline-flex h-14.5 min-w-56.25 items-center justify-center gap-4 rounded-full bg-[#193175] px-4 text-[13px] font-bold text-white shadow-[0_14px_45px_rgba(60,91,155,0.35)] transition duration-300 hover:bg-[#2f4a82]"
+              disabled={!detail.demoUrl}
+              aria-disabled={!detail.demoUrl}
+              title={!detail.demoUrl ? "Demo coming soon" : undefined}
+                className="mt-8 inline-flex h-14.5 min-w-56.25 items-center justify-center gap-4 rounded-full bg-[#193175] px-4 text-[13px] font-bold text-white shadow-[0_14px_45px_rgba(60,91,155,0.35)] transition duration-300 hover:bg-[#2f4a82] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#193175]"
             >
               View Demo <ArrowRight size={20} strokeWidth={1.8} />
             </button>
@@ -335,11 +338,7 @@ export default function Page() {
               <p className="mt-2 text-[14px] leading-snug text-[#4e5666] md:text-[15px]">
                 {stat.label}
               </p>
-              {!stat.value && (
-                <p className="mt-1 text-[12px] text-[#8d8d8d]">
-                  Add your verified figure
-                </p>
-              )}
+              <p className="mt-1 text-[12px] text-[#8d8d8d]">Sample data</p>
             </div>
           ))}
         </div>
