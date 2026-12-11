@@ -7,7 +7,7 @@ import CtaSection from "@/components/home/CTA";
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
-import { useState, type FormEvent, type SVGProps } from "react";
+import { useEffect, useState, type FormEvent, type SVGProps } from "react";
 import PopupForm from "@/components/PopupForm";
 
 type IconProps = SVGProps<SVGSVGElement>;
@@ -198,20 +198,41 @@ const values = [
   "Understand the business need behind the task",
 ];
 
-const serviceOptions = [
-  "Frontend Developer Intern",
-  "Full Stack Developer",
-  "AI & Automation Engineer",
-  "UI/UX Designer",
-  "Hardware Deployment Executive",
-  "Digital Marketing Executive",
-  "General Application",
-];
+type CareerJob = {
+  id: string;
+  title: string;
+  description: string;
+  type: string;
+  location: string | null;
+  workMode: string;
+  department: string | null;
+  experienceMin: number | null;
+  experienceMax: number | null;
+  education: string;
+  requirements: string[];
+  goodToHave: string[];
+};
 
 export default function CareerPage() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [applicationStatus, setApplicationStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [jobs, setJobs] = useState<CareerJob[]>([]);
+  const [jobsError, setJobsError] = useState(false);
+  const [jobsLoading, setJobsLoading] = useState(true);
+  const [selectedJob, setSelectedJob] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/career-jobs", { cache: "no-store", signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Job listings unavailable");
+        return response.json();
+      })
+      .then((data: { items?: CareerJob[] }) => setJobs(Array.isArray(data.items) ? data.items : []))
+      .catch((error) => { if (error.name !== "AbortError") setJobsError(true); })
+      .finally(() => { if (!controller.signal.aborted) setJobsLoading(false); });
+    return () => controller.abort();
+  }, []);
   async function handleApplication(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setApplicationStatus("");
@@ -222,10 +243,16 @@ export default function CareerPage() {
     const message = String(form.get("message") || "").trim();
     if (portfolio) form.set("message", `${message}\nPortfolio: ${portfolio}`.trim());
     form.delete("portfolioUrl");
+    if (selectedJob && selectedJob !== "general") {
+      form.set("openingId", selectedJob);
+      form.set("jobTitle", jobs.find((job) => job.id === selectedJob)?.title || "General Application");
+    }
+    if (selectedJob === "general") form.set("jobTitle", "General Application");
     try {
       const response = await fetch("/api/career-application", { method: "POST", body: form });
       if (!response.ok) throw new Error("Could not submit application");
       formElement.reset();
+      setSelectedJob("");
       setApplicationStatus("Application submitted successfully.");
     } catch {
       setApplicationStatus("Application could not be submitted. Please try again.");
@@ -510,6 +537,31 @@ export default function CareerPage() {
         </div>
       </section>
 
+      {/* LIVE OPENINGS */}
+      <section id="open-roles" className="section-spacing bg-[#f8faff] px-5 md:px-4 lg:px-12">
+        <div className="mx-auto max-w-450">
+          <p className="mb-4 text-[13px] uppercase tracking-[2.5px] text-[#193175]">Current Opportunities</p>
+          <h2 className="text-[38px] leading-[1.1] tracking-[-1.7px] text-[#262626] md:text-[48px]">Open Roles</h2>
+          {jobsLoading ? <p className="mt-6 text-[16px] text-[#525252]">Loading open roles...</p> : jobs.length > 0 ? (
+            <div className="mt-9 grid gap-5 md:grid-cols-2">
+              {jobs.map((job) => (
+                <article key={job.id} className="rounded-[18px] border border-[#dfe6f1] bg-white p-7 shadow-[0_18px_60px_rgba(22,22,22,0.045)]">
+                  <h3 className="text-[24px] text-[#262626]">{job.title}</h3>
+                  <p className="mt-2 text-[14px] text-[#616161]">{[job.department, job.location, job.workMode, job.type].filter(Boolean).join(" · ")}</p>
+                  {job.description && <p className="mt-5 whitespace-pre-line text-[15px] leading-[1.65] text-[#525252]">{job.description}</p>}
+                  {(job.experienceMin != null || job.experienceMax != null) && <p className="mt-4 text-[14px] text-[#525252]">Experience: {job.experienceMin ?? 0}{job.experienceMax != null ? `–${job.experienceMax}` : "+"} years</p>}
+                  {job.education && <p className="mt-2 text-[14px] text-[#525252]">Education: {job.education}</p>}
+                  {job.requirements.length > 0 && <p className="mt-2 text-[14px] text-[#525252]">Skills: {job.requirements.join(", ")}</p>}
+                  <a href="#apply" onClick={() => setSelectedJob(job.id)} className="mt-6 inline-flex rounded-full bg-[#193175] px-6 py-3 text-sm font-medium text-white hover:bg-[#2f4a82]">Apply for this role <ArrowRight size={16} className="ml-2" /></a>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-6 text-[16px] text-[#525252]">{jobsError ? "Open roles are temporarily unavailable. You can still send a general application below." : "No roles are currently open. You can still send a general application below."}</p>
+          )}
+        </div>
+      </section>
+
       {/* APPLY FORM */}
       <section
         id="apply"
@@ -634,19 +686,18 @@ export default function CareerPage() {
                     Role Interested In *
                   </label>
 
-                  <select name="jobTitle" required
-                    defaultValue=""
+                  <select name="jobTitle" required value={selectedJob}
+                    onChange={(event) => setSelectedJob(event.target.value)}
                     className="h-13.5 w-full rounded-md border border-[#dfe6f1] bg-[#f8faff] px-4 text-[15px] font-light text-[#262626] outline-none transition focus:border-[#193175] focus:bg-white"
                   >
                     <option value="" disabled>
                       Select role
                     </option>
 
-                    {serviceOptions.map((role) => (
-                      <option key={role} value={role}>
-                        {role}
-                      </option>
+                    {jobs.map((job) => (
+                      <option key={job.id} value={job.id}>{job.title}</option>
                     ))}
+                    <option value="general">General Application</option>
                   </select>
                 </div>
 
