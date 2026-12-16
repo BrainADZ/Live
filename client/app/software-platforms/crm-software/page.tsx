@@ -765,7 +765,7 @@ export default function CRMSoftwarePage() {
 
           <div className="overflow-hidden rounded-[34px] border border-black/10 bg-white p-4 shadow-[0_30px_90px_rgba(0,0,0,0.08)] md:p-6">
             <img
-              src="/Overview/CRM-Dash.webp"
+              src="/overview/CRM-Dash.webp"
               alt="CRM Software dashboard preview"
               className="h-full w-full rounded-3xl object-cover"
             />
