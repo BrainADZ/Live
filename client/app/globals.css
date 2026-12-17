@@ -5,7 +5,7 @@
 :root {
   --section-space: 1.5rem;
   --site-content-width: 1900px;
-  --site-gutter: 8px;
+  --site-gutter: 20px;
 }
 
 @media (min-width: 768px) {
