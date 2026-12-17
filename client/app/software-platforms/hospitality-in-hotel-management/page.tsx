@@ -6,13 +6,10 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowRight,
-  BarChart3,
   BedDouble,
-  Building2,
   CalendarDays,
   CreditCard,
   Download,
-  Globe2,
   KeyRound,
   ReceiptText,
   Sparkles,
@@ -83,86 +80,6 @@ const pipeline = [
     status: "Available",
     icon: Sparkles,
   },
-];
-
-const features = [
-  {
-    title: "Reservations & Availability",
-    text: "Manage booking changes, room categories, rates and availability across supported booking sources.",
-  },
-  {
-    title: "Front Desk Operations",
-    text: "Handle check-ins, room moves, guest notes, stay extensions and check-outs.",
-  },
-  {
-    title: "Housekeeping Coordination",
-    text: "Assign cleaning and inspections, and share ready-room status with front desk staff.",
-  },
-  {
-    title: "Guest Folios & Payments",
-    text: "Track room and service charges, taxes, advances, split payments and balances.",
-  },
-  {
-    title: "Restaurant & Room Service",
-    text: "Connect dine-in and room-service orders with the guest folio where configured.",
-  },
-  {
-    title: "Hotel Reports & Access",
-    text: "Review occupancy, revenue and booking-source data with access based on team roles.",
-  },
-];
-
-const workflowSteps = [
-  {
-    title: "Hotel Discovery",
-    text: "We review the property, rooms, departments, booking sources and current operations.",
-    icon: Building2,
-  },
-  {
-    title: "Workflow Mapping",
-    text: "We define reservation, front desk, housekeeping, billing and reporting processes.",
-    icon: CalendarDays,
-  },
-  {
-    title: "Room & Rate Setup",
-    text: "Room types, rates, taxes, users and access rules are planned for the platform.",
-    icon: BedDouble,
-  },
-  {
-    title: "Platform Configuration",
-    text: "The agreed modules, dashboards and compatible integrations are configured.",
-    icon: BarChart3,
-  },
-  {
-    title: "Testing & Training",
-    text: "Connected hotel workflows are tested and each department is prepared for use.",
-    icon: UsersRound,
-  },
-  {
-    title: "Go-Live Support",
-    text: "The platform is deployed with handover support according to the agreed scope.",
-    icon: KeyRound,
-  },
-];
-
-const workflowLayout = [
-  { ...workflowSteps[0], left: "21.75%", top: "0px" },
-  { ...workflowSteps[1], left: "78.25%", top: "0px" },
-  { ...workflowSteps[2], left: "21.75%", top: "360px" },
-  { ...workflowSteps[3], left: "78.25%", top: "360px" },
-  { ...workflowSteps[4], left: "21.75%", top: "720px" },
-  { ...workflowSteps[5], left: "78.25%", top: "720px" },
-];
-
-const integrations = [
-  "OTA Platforms",
-  "Payment Gateways",
-  "Accounting Software",
-  "WhatsApp & SMS",
-  "Door Lock Systems",
-  "Restaurant POS",
-  "Printers & ID Scanners",
-  "Direct Booking Engine",
 ];
 
 const faqs = [
@@ -321,54 +238,7 @@ export default function HospitalityManagementSoftwarePage() {
       </section>
 
       {/* WHY HOSPITALITY SOFTWARE */}
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Why Hospitality Software
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              Bring Hotel Departments into One Structured System.
-            </h2>
-          </div>
-
-          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {[
-              {
-                title: "Connected Guest Records",
-                text: "Keep guest details, stay history, preferences and charges connected in one platform.",
-              },
-              {
-                title: "Coordinated Room Turnover",
-                text: "Share cleaning tasks, inspection progress and room readiness between housekeeping and front desk.",
-              },
-              {
-                title: "Clear Stay Status",
-                text: "Track reservations from booking and arrival through service, departure and room release.",
-              },
-              {
-                title: "Hotel Reporting",
-                text: "Review occupancy, revenue, booking sources and operational data defined for the property.",
-              },
-            ].map((item, index) => (
-              <div key={item.title} className="border-t border-black/10 pt-7">
-                <span className="text-[13px] font-semibold text-[#193175]">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-3 text-[24px] font-normal tracking-[-0.4px]">
-                  {titleCaseHeading(item.title)}
-                </h3>
-
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-black/65">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CORE MODULES */}
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
@@ -521,97 +391,10 @@ export default function HospitalityManagementSoftwarePage() {
       </section>
 
       {/* STICKY FEATURES */}
-      <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-14 lg:grid-cols-[0.76fr_1.24fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Platform Features
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              Practical Capabilities for Daily Hotel Management.
-            </h2>
-
-            <p className="mt-5 max-w-150 text-[16px] font-light leading-[1.7] text-black/65">
-              Bring reservations, rooms, guest service, payments and reporting
-              into one coordinated operating workflow.
-            </p>
-
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={() => setIsPopupOpen(true)}
-                className="inline-flex h-14.5 min-w-56.25 items-center justify-center gap-4 rounded-full bg-[#193175] px-4 text-[13px] font-bold text-white shadow-[0_14px_45px_rgba(60,91,155,0.35)] transition duration-300 hover:bg-[#2f4a82]"
-              >
-                Discuss Your Hotel Requirement
-                <ArrowRight size={16} />
-              </button>
-            </div>
-          </div>
-
-          <div className="border-t border-black/10">
-            {features.map((item, index) => (
-              <div
-                key={item.title}
-                className="grid gap-5 border-b border-black/10 py-8 md:grid-cols-[75px_1fr]"
-              >
-                <span className="text-[14px] font-semibold text-[#193175]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <div>
-                  <h3 className="text-[26px] font-normal tracking-[-0.5px]">
-                    {titleCaseHeading(item.title)}
-                  </h3>
-
-                  <p className="mt-3 text-[15px] font-light leading-[1.75] text-black/65 md:text-[16px]">
-                    {item.text}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* INTEGRATIONS */}
-      <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
-        <div className="mx-auto max-w-450">
-          <div className="mb-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-            <div>
-              <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-                Integration Planning
-              </p>
 
-              <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-                Connect with the Tools Your Hotel Already Uses.
-              </h2>
-            </div>
-
-            <p className="max-w-185 text-[16px] font-light leading-[1.7] text-black/65">
-              Integration scope depends on your existing systems, available
-              technical interfaces and the agreed implementation plan.
-            </p>
-          </div>
-
-          <div className="grid gap-y-5 md:grid-cols-4">
-            {integrations.map((item, index) => (
-              <div
-                key={item}
-                className={`flex min-h-24 items-center justify-center px-5 text-center ${
-                  index % 4 !== 3
-                    ? "md:border-r md:border-dotted md:border-[#bdbdbd]"
-                    : ""
-                }`}
-              >
-                <span className="text-[18px] font-light tracking-[-0.3px] text-[#193175]">
-                  {item}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <IndustriesSection />
 
@@ -639,54 +422,7 @@ export default function HospitalityManagementSoftwarePage() {
       </section>
 
       {/* WHY BRAINADZ */}
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Why BrainADZ
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              Hotel Software Shaped Around Real Property Operations.
-            </h2>
-          </div>
-
-          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {[
-              {
-                title: "Hospitality Workflows",
-                text: "We start with reservations, guest stays, service and room turnover before defining the system.",
-              },
-              {
-                title: "Connected Operational Data",
-                text: "Guest, room, payment and department activity can remain connected across the platform.",
-              },
-              {
-                title: "Integration Planning",
-                text: "Connections with selected hotel tools are planned according to available technical interfaces.",
-              },
-              {
-                title: "Scope-Based Implementation Support",
-                text: "Configuration, deployment guidance and support are provided according to the agreed project scope.",
-              },
-            ].map((item, index) => (
-              <div key={item.title} className="border-t border-black/10 pt-7">
-                <span className="text-[13px] font-semibold text-[#193175]">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-3 text-[24px] font-normal tracking-[-0.4px]">
-                  {titleCaseHeading(item.title)}
-                </h3>
-
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-black/65">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* FAQ */}
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">

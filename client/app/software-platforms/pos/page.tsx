@@ -108,17 +108,6 @@ const workflowLayout = [
   { ...workflowSteps[5], left: "78.25%", top: "720px" },
 ];
 
-const integrations = [
-  "Payment Gateways",
-  "Barcode Scanners",
-  "Receipt Printers",
-  "Inventory Systems",
-  "CRM Platforms",
-  "Accounting Software",
-  "Ecommerce Platforms",
-  "External APIs",
-];
-
 const faqs = [
   {
     q: "What is POS Software?",
@@ -272,55 +261,7 @@ export default function POSSoftwarePage() {
       </section>
 
       {/* BENEFITS */}
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Benefits
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              Improve Billing Accuracy and Gain Better Control over Daily
-              Operations.
-            </h2>
-          </div>
-
-          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {[
-              {
-                title: "Faster Billing Operations",
-                text: "Help cashiers and teams complete billing with faster product selection, taxes, discounts and payment handling.",
-              },
-              {
-                title: "Connected Inventory Visibility",
-                text: "Keep stock quantities, sales movement and low-stock information connected with billing activity.",
-              },
-              {
-                title: "Consistent Operational Control",
-                text: "Standardize products, pricing, discounts, taxes and user permissions across the required business setup.",
-              },
-              {
-                title: "Scalable Store Management",
-                text: "Plan the POS for a single outlet, multiple stores or selected business locations according to the requirement.",
-              },
-            ].map((item, index) => (
-              <div key={item.title} className="border-t border-black/10 pt-7">
-                <span className="text-[13px] font-semibold text-[#193175]">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-3 text-[24px] font-normal tracking-[-0.4px]">
-                  {titleCaseHeading(item.title)}
-                </h3>
-
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-black/65">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* KEY MODULES */}
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
@@ -589,45 +530,7 @@ export default function POSSoftwarePage() {
       </section>
 
       {/* INTEGRATIONS */}
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto max-w-450">
-          <div className="mb-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-            <div>
-              <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-                POS Integrations
-              </p>
 
-              <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-                Connect POS Operations with Selected Business Systems and
-                Devices.
-              </h2>
-            </div>
-
-            <p className="max-w-185 text-[16px] font-light leading-[1.7] text-black/65">
-              Integration scope can be planned around payments, barcode devices,
-              printers, inventory, ecommerce, CRM, accounting software and
-              available APIs.
-            </p>
-          </div>
-
-          <div className="grid gap-y-5 bg-white py-4 md:grid-cols-4">
-            {integrations.map((item, index) => (
-              <div
-                key={item}
-                className={`flex min-h-24 items-center justify-center px-5 text-center ${
-                  index % 4 !== 3
-                    ? "md:border-r md:border-dotted md:border-[#bdbdbd]"
-                    : ""
-                }`}
-              >
-                <span className="text-[18px] font-light tracking-[-0.3px] text-[#193175]">
-                  {item}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <IndustriesSection />
 
@@ -656,55 +559,7 @@ export default function POSSoftwarePage() {
       </section>
 
       {/* WHY BRAINADZ */}
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Why BrainADZ
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              POS Software Planning Based on Billing, Products, Inventory, Users
-              and Business Operations.
-            </h2>
-          </div>
-
-          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {[
-              {
-                title: "Business-First Planning",
-                text: "We start with the business type, billing workflow, products, users and operational priorities before selecting the final approach.",
-              },
-              {
-                title: "Billing & Catalogue Alignment",
-                text: "The POS workflow is planned around products, categories, pricing, taxes, discounts and the required billing structure.",
-              },
-              {
-                title: "POS Integrations",
-                text: "Connections with payment, inventory, ecommerce, CRM, accounting and device systems are reviewed according to available technical interfaces.",
-              },
-              {
-                title: "Scope-Based Implementation Support",
-                text: "Configuration, deployment guidance, staff handover and implementation support are provided according to the agreed project scope.",
-              },
-            ].map((item, index) => (
-              <div key={item.title} className="border-t border-black/10 pt-7">
-                <span className="text-[13px] font-semibold text-[#193175]">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-3 text-[24px] font-normal tracking-[-0.4px]">
-                  {titleCaseHeading(item.title)}
-                </h3>
-
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-black/65">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* FAQ */}
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">

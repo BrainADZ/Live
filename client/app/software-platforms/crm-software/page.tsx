@@ -70,33 +70,6 @@ const pipeline = [
   },
 ];
 
-const features = [
-  {
-    title: "Lead Intake & Organization",
-    text: "Bring enquiries into a structured CRM workflow through available forms, manual entries or planned integrations.",
-  },
-  {
-    title: "Follow-up Tasks & Reminders",
-    text: "Create activities, assign responsibilities and plan follow-ups according to the sales process.",
-  },
-  {
-    title: "Configurable User Access",
-    text: "Plan user access according to teams, responsibilities and the information different users need to manage.",
-  },
-  {
-    title: "Customer Activity History",
-    text: "Keep relevant notes, activities, meetings and deal updates connected with the customer or opportunity record.",
-  },
-  {
-    title: "Pipeline & Sales Reporting",
-    text: "Create dashboards and reports from the CRM data and performance indicators defined for the project.",
-  },
-  {
-    title: "Integration Planning",
-    text: "Connect the CRM with selected forms, communication tools or business systems where compatible interfaces are available.",
-  },
-];
-
 const workflowSteps = [
   {
     title: "CRM Discovery",
@@ -137,17 +110,6 @@ const workflowLayout = [
   { ...workflowSteps[3], left: "78.25%", top: "360px" },
   { ...workflowSteps[4], left: "21.75%", top: "720px" },
   { ...workflowSteps[5], left: "78.25%", top: "720px" },
-];
-
-const integrations = [
-  "Website Forms",
-  "Email Services",
-  "Messaging APIs",
-  "ERP Systems",
-  "Payment Systems",
-  "Spreadsheets",
-  "Analytics Tools",
-  "SMS Providers",
 ];
 
 const faqs = [
@@ -301,54 +263,7 @@ export default function CRMSoftwarePage() {
       </section>
 
       {/* WHY CRM */}
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Why CRM Software
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              Bring Customer and Sales Information into One Structured System.
-            </h2>
-          </div>
-
-          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {[
-              {
-                title: "Centralized Customer Records",
-                text: "Keep relevant lead, contact, activity and opportunity information connected in one platform.",
-              },
-              {
-                title: "Planned Follow-up Activities",
-                text: "Assign tasks, record activities and keep the next customer action visible to the responsible user.",
-              },
-              {
-                title: "Clear Sales Stages",
-                text: "Organize opportunities through a pipeline that reflects how the business actually manages sales.",
-              },
-              {
-                title: "Business Reporting",
-                text: "Create dashboards and reports using the CRM data and performance indicators defined for the project.",
-              },
-            ].map((item, index) => (
-              <div key={item.title} className="border-t border-black/10 pt-7">
-                <span className="text-[13px] font-semibold text-[#193175]">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-3 text-[24px] font-normal tracking-[-0.4px]">
-                  {titleCaseHeading(item.title)}
-                </h3>
-
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-black/65">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CORE MODULES */}
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
@@ -501,59 +416,7 @@ export default function CRMSoftwarePage() {
       </section>
 
       {/* STICKY FEATURES */}
-      <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-14 lg:grid-cols-[0.76fr_1.24fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Platform Features
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              Practical CRM Capabilities for Daily Sales Management.
-            </h2>
-
-            <p className="mt-5 max-w-150 text-[16px] font-light leading-[1.7] text-black/65">
-              BrainADZ Live CRM Software can bring customer information,
-              activities, opportunities, reporting and planned integrations into
-              one structured sales workflow.
-            </p>
-
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={() => setIsPopupOpen(true)}
-                className="inline-flex h-14.5 min-w-56.25 items-center justify-center gap-4 rounded-full bg-[#193175] px-4 text-[13px] font-bold text-white shadow-[0_14px_45px_rgba(60,91,155,0.35)] transition duration-300 hover:bg-[#2f4a82]"
-              >
-                Discuss Your CRM Requirement
-                <ArrowRight size={16} />
-              </button>
-            </div>
-          </div>
-
-          <div className="border-t border-black/10">
-            {features.map((item, index) => (
-              <div
-                key={item.title}
-                className="grid gap-5 border-b border-black/10 py-8 md:grid-cols-[75px_1fr]"
-              >
-                <span className="text-[14px] font-semibold text-[#193175]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <div>
-                  <h3 className="text-[26px] font-normal tracking-[-0.5px]">
-                    {titleCaseHeading(item.title)}
-                  </h3>
-
-                  <p className="mt-3 text-[15px] font-light leading-[1.75] text-black/65 md:text-[16px]">
-                    {item.text}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* WORKFLOW SECTION */}
       <section className="section-spacing relative bg-white px-5 md:px-4 lg:px-12">
@@ -708,44 +571,7 @@ export default function CRMSoftwarePage() {
       </section>
 
       {/* INTEGRATIONS */}
-      <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
-        <div className="mx-auto max-w-450">
-          <div className="mb-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-            <div>
-              <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-                Integration Planning
-              </p>
 
-              <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-                Connect CRM with Selected Business and Communication Tools.
-              </h2>
-            </div>
-
-            <p className="max-w-185 text-[16px] font-light leading-[1.7] text-black/65">
-              Integration scope can be planned according to the systems you
-              already use and the APIs or technical interfaces available for
-              connection.
-            </p>
-          </div>
-
-          <div className="grid gap-y-5 md:grid-cols-4">
-            {integrations.map((item, index) => (
-              <div
-                key={item}
-                className={`flex min-h-24 items-center justify-center px-5 text-center ${
-                  index % 4 !== 3
-                    ? "md:border-r md:border-dotted md:border-[#bdbdbd]"
-                    : ""
-                }`}
-              >
-                <span className="text-[18px] font-light tracking-[-0.3px] text-[#193175]">
-                  {item}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <IndustriesSection />
 
@@ -774,54 +600,7 @@ export default function CRMSoftwarePage() {
       </section>
 
       {/* WHY BRAINADZ */}
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Why BrainADZ
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              CRM Planning Based on Real Sales and Customer Workflows.
-            </h2>
-          </div>
-
-          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {[
-              {
-                title: "Workflow-First Planning",
-                text: "We start with how your team manages leads, customers and opportunities before defining the CRM structure.",
-              },
-              {
-                title: "Configurable Module Structure",
-                text: "CRM modules and data fields can be planned around the information and processes required by the project.",
-              },
-              {
-                title: "Integration Planning",
-                text: "Connections with selected tools and systems are planned according to available technical interfaces.",
-              },
-              {
-                title: "Scope-Based Implementation Support",
-                text: "Configuration, deployment guidance and support are provided according to the agreed project scope.",
-              },
-            ].map((item, index) => (
-              <div key={item.title} className="border-t border-black/10 pt-7">
-                <span className="text-[13px] font-semibold text-[#193175]">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-3 text-[24px] font-normal tracking-[-0.4px]">
-                  {titleCaseHeading(item.title)}
-                </h3>
-
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-black/65">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* FAQ */}
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">

@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, ImageIcon, Minus, Plus } from "lucide-react";
+import { ArrowRight, ImageIcon, Minus, Plus } from "lucide-react";
 import DemoForm from "@/components/DemoForm";
+import PlatformImageSlot from "@/components/PlatformImageSlot";
 
 type SoftwarePageContent = {
   name: string;
@@ -12,15 +13,10 @@ type SoftwarePageContent = {
   headline: string;
   summary: string;
   heroImage?: string;
+  overviewImage?: string;
   demoUrl?: string;
   overview: string;
   stats: { label: string; value?: string }[];
-  images: {
-    src?: string;
-    label: string;
-    alt: string;
-    shape: "wide" | "phone";
-  }[];
   features: { title: string; text: string }[];
   modules: { title: string; text: string }[];
   workflow: { title: string; text: string }[];
@@ -30,7 +26,7 @@ type SoftwarePageContent = {
   note?: string;
 };
 
-// Add images to /public, then fill heroImage and images[].src below.
+// Add product images to /public, then set heroImage and overviewImage below.
 // These figures illustrate a sample workspace. Replace with verified data when available.
 
 const projectTracker: SoftwarePageContent = {
@@ -40,6 +36,7 @@ const projectTracker: SoftwarePageContent = {
   summary:
     "Coordinate project stages, tasks, dates, files and team conversations across Live, Marketing and Exhibits.",
   heroImage: "",
+  overviewImage: "", // Add this product screenshot path when available.
   demoUrl: "", // Add the Project Tracker demo link here when ready.
   overview:
     "BrainADZ Project Tracker gives each project a shared home for its brief, owner, budget, team, milestones, tasks and files. Access follows the vertical and the work assigned to each person.",
@@ -47,26 +44,6 @@ const projectTracker: SoftwarePageContent = {
     { label: "Active projects", value: "12" },
     { label: "Active tasks", value: "48" },
     { label: "Milestones delivered", value: "8" },
-  ],
-  images: [
-    {
-      src: "",
-      label: "Project dashboard",
-      alt: "Project Tracker dashboard screenshot",
-      shape: "wide",
-    },
-    {
-      src: "",
-      label: "Project list or board",
-      alt: "Project Tracker board screenshot",
-      shape: "wide",
-    },
-    {
-      src: "",
-      label: "Task or team group workflow",
-      alt: "Project Tracker task workflow screenshot",
-      shape: "wide",
-    },
   ],
   features: [
     {
@@ -92,20 +69,8 @@ const projectTracker: SoftwarePageContent = {
       text: "Switch between list, drag-and-drop board and timeline; filter by status, health, owner or client.",
     },
     {
-      title: "Project Workspace",
-      text: "See stage, owner, budget, dates, location, progress, milestones, team, brief, tasks, files and discussion together.",
-    },
-    {
       title: "Task Management",
       text: "Track assignee, priority, deadline, status, checklist, attachments, comments and change history.",
-    },
-    {
-      title: "Team Groups",
-      text: "Post messages, progress updates and status; mention teammates and share files inside each project group.",
-    },
-    {
-      title: "Files and Assets",
-      text: "Upload files, keep Drive, Dropbox or Figma links, organize categories and mark final deliverables.",
     },
     {
       title: "My Work and Alerts",
@@ -114,14 +79,6 @@ const projectTracker: SoftwarePageContent = {
     {
       title: "Calendar and Templates",
       text: "View milestones and task dates on a calendar; start from vertical-specific plans or save a completed project as a template.",
-    },
-    {
-      title: "Daily Reporting",
-      text: "Track assigned creative work with start, pause, resume and revision time for Marketing workflows.",
-    },
-    {
-      title: "Archive and Reuse",
-      text: "Find past work by year and client, then copy a finished project plan for a repeat engagement.",
     },
     {
       title: "Team and Access",
@@ -138,20 +95,12 @@ const projectTracker: SoftwarePageContent = {
       text: "Use a template or define stages, milestones and tasks around the key event or launch date.",
     },
     {
-      title: "Assign the team",
-      text: "Give work to specific people and control visibility through vertical and project access.",
-    },
-    {
       title: "Collaborate daily",
       text: "Update tasks, share files and discuss blockers in the project group.",
     },
     {
       title: "Watch delivery",
       text: "Review dashboards, board, timeline, calendar, notifications and due work.",
-    },
-    {
-      title: "Close and reuse",
-      text: "Keep the project history available and run a similar project again from the past plan.",
     },
   ],
   people: [
@@ -205,45 +154,6 @@ const projectTracker: SoftwarePageContent = {
     },
   ],
 };
-
-function ImageSlot({
-  src,
-  label,
-  alt,
-  shape,
-}: SoftwarePageContent["images"][number]) {
-  return (
-    <div
-      className={`relative flex w-full items-center justify-center overflow-hidden rounded-[24px] border border-[#dfe6f1] bg-[#f2f5fa] shadow-[0_24px_80px_rgba(0,0,0,0.07)] ${
-        shape === "phone"
-          ? "mx-auto max-w-95 aspect-[390/844] max-h-[65svh]"
-          : "h-[clamp(260px,55vw,600px)] max-h-[65svh]"
-      }`}
-    >
-      {src ? (
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes={
-            shape === "phone"
-              ? "(max-width: 768px) 90vw, 390px"
-              : "(max-width: 768px) 100vw, 800px"
-          }
-          className="object-contain"
-        />
-      ) : (
-        <div className="flex flex-col items-center gap-4 px-6 text-center text-[#66748e]">
-          <ImageIcon size={42} strokeWidth={1.2} aria-hidden="true" />
-          <span className="text-[16px] font-medium">
-            {label} image placeholder
-          </span>
-          <span className="text-[13px]">Add your software screenshot here</span>
-        </div>
-      )}
-    </div>
-  );
-}
 
 export default function Page() {
   const detail = projectTracker;
@@ -325,24 +235,6 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="bg-[#f6f8fc] px-5 py-6 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-6xl gap-3 md:grid-cols-3">
-          {detail.stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-[14px] border border-[#e6eaf1] bg-white px-5 py-4 md:px-6"
-            >
-              <span className="text-[32px] font-medium leading-none text-[#193175]">
-                {stat.value || "?"}
-              </span>
-              <p className="mt-2 text-[14px] leading-snug text-[#4e5666] md:text-[15px]">
-                {stat.label}
-              </p>
-              <p className="mt-1 text-[12px] text-[#8d8d8d]">Sample data</p>
-            </div>
-          ))}
-        </div>
-      </section>
 
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
         <div className="mx-auto grid max-w-450 items-center gap-8 lg:grid-cols-[0.85fr_1.15fr]">
@@ -356,39 +248,19 @@ export default function Page() {
             <p className="mt-6 text-[16px] font-light leading-[1.75] text-black/70">
               {detail.overview}
             </p>
+            <ul className="mt-7 space-y-3">
+              {detail.features.map((feature) => (
+                <li key={feature.title} className="flex items-start gap-3 text-[15px] text-[#253858]">
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#193175]" aria-hidden="true" />
+                  <span>{feature.title}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ImageSlot {...detail.images[0]} />
+          <PlatformImageSlot src={detail.overviewImage} alt="Project Tracker screenshot" label="Project Tracker screenshot" />
         </div>
       </section>
 
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto max-w-450">
-          <p className="text-[13px] uppercase tracking-[2.5px] text-[#193175]">
-            Key capabilities
-          </p>
-          <h2 className="mt-4 text-[34px] font-normal leading-[1.15] md:text-[46px]">
-            What the Product Does
-          </h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {detail.features.map((feature) => (
-              <article
-                key={feature.title}
-                className="rounded-[18px] border border-[#dfe6f1] bg-white p-7"
-              >
-                <CheckCircle2
-                  size={24}
-                  strokeWidth={1.7}
-                  className="text-[#193175]"
-                />
-                <h3 className="mt-6 text-[23px]">{feature.title}</h3>
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-[#616161]">
-                  {feature.text}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
         <div className="mx-auto max-w-450">
@@ -398,20 +270,19 @@ export default function Page() {
           <h2 className="mt-4 text-[34px] font-normal leading-[1.15] md:text-[46px]">
             Explore the Functions in {detail.name}
           </h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-9 grid gap-x-12 md:grid-cols-2">
             {detail.modules.map((module, index) => (
-              <article
-                key={module.title}
-                className="rounded-[18px] border border-[#dfe6f1] bg-white p-7 shadow-[0_18px_60px_rgba(22,22,22,0.04)]"
-              >
-                <span className="text-[14px] text-[#193175]">
+              <div key={module.title} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-[#dfe6f1] py-6">
+                <span className="pt-1 text-[13px] font-medium text-[#193175]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-5 text-[22px] font-normal">{module.title}</h3>
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-[#616161]">
-                  {module.text}
-                </p>
-              </article>
+                <div>
+                  <h3 className="text-[20px] font-medium">{module.title}</h3>
+                  <p className="mt-2 text-[15px] font-light leading-[1.7] text-[#616161]">
+                    {module.text}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
           {detail.note && (
@@ -422,115 +293,50 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
-        <div className="mx-auto max-w-350">
-          <div className="mb-7">
-            <p className="text-[13px] uppercase tracking-[2.5px] text-[#193175]">
-              Inside the platform
-            </p>
-            <h2 className="mt-4 text-[34px] font-normal leading-[1.15] md:text-[46px]">
-              A Closer Look at {detail.name}
-            </h2>
-          </div>
-          <ImageSlot {...detail.images[1]} />
-        </div>
-      </section>
-
       <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto max-w-450">
-          <p className="text-[13px] uppercase tracking-[2.5px] text-[#193175]">
-            People & use cases
-          </p>
-          <h2 className="mt-4 text-[34px] font-normal leading-[1.15] md:text-[46px]">
-            Built for the People Using It
-          </h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {detail.people.map((person) => (
-              <article
-                key={person.title}
-                className="rounded-[18px] bg-white p-7"
-              >
-                <h3 className="text-[23px]">{person.title}</h3>
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-[#616161]">
-                  {person.text}
-                </p>
-              </article>
-            ))}
+        <div className="mx-auto grid max-w-450 gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+          <div>
+            <p className="text-[13px] uppercase tracking-[2.5px] text-[#193175]">People &amp; use cases</p>
+            <h2 className="mt-4 text-[34px] font-normal leading-[1.15] md:text-[46px]">
+              Built for the People Using It
+            </h2>
+            <p className="mt-5 max-w-130 text-[16px] font-light leading-[1.75] text-black/65">
+              Each role gets a clear view of the work and information relevant to them.
+            </p>
           </div>
+          <ul className="border-t border-[#cbd5e6]">
+            {detail.people.map((person) => (
+              <li key={person.title} className="grid gap-3 border-b border-[#cbd5e6] py-6 sm:grid-cols-[12rem_1fr] sm:gap-8">
+                <h3 className="text-[20px] font-medium text-[#193175]">{person.title}</h3>
+                <p className="text-[15px] font-light leading-[1.7] text-[#525d70]">{person.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section className="section-spacing px-5 md:px-4 lg:px-12">
         <div className="mx-auto max-w-450">
-          <p className="text-[13px] uppercase tracking-[2.5px] text-[#193175]">
-            Product workflow
-          </p>
+          <p className="text-[13px] uppercase tracking-[2.5px] text-[#193175]">Product workflow</p>
           <h2 className="mt-4 text-[34px] font-normal leading-[1.15] md:text-[46px]">
             How {detail.name} Works
           </h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <ol className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
             {detail.workflow.map((step, index) => (
-              <article
-                key={step.title}
-                className="border-l-2 border-[#193175] bg-[#f6f8fc] p-7"
-              >
-                <span className="text-[14px] font-medium text-[#193175]">
+              <li key={step.title} className="relative border-t-2 border-[#193175] pt-5">
+                <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#193175]">
                   Step {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-4 text-[22px]">{step.title}</h3>
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-[#616161]">
+                <h3 className="mt-3 text-[21px] font-medium">{step.title}</h3>
+                <p className="mt-2 max-w-105 text-[15px] font-light leading-[1.7] text-[#616161]">
                   {step.text}
                 </p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {detail.images[2] && (
-        <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-          <div className="mx-auto max-w-350">
-            <p className="mb-4 text-[13px] uppercase tracking-[2.5px] text-[#193175]">
-              Workflow preview
-            </p>
-            <h2 className="mb-7 text-[34px] font-normal leading-[1.15] md:text-[46px]">
-              See the Workflow on Screen
-            </h2>
-            <ImageSlot {...detail.images[2]} />
-          </div>
-        </section>
-      )}
-
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-8 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Why Choose {detail.name}
-            </p>
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              Built Around the Work Your Team Does.
-            </h2>
-          </div>
-          <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
-            {detail.whyChoose.map((item, index) => (
-              <article
-                key={item.title}
-                className="border-t border-black/10 pt-5"
-              >
-                <span className="text-[13px] font-semibold text-[#193175]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 text-[23px] font-normal tracking-[-0.4px]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-black/65">
-                  {item.text}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
         <div className="mx-auto max-w-450">

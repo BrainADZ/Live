@@ -69,33 +69,6 @@ const supportedDevices = [
   },
 ];
 
-const features = [
-  {
-    title: "Central Media Management",
-    text: "Keep approved videos, images and campaign assets organized within one signage application workflow.",
-  },
-  {
-    title: "Playlist & Sequence Control",
-    text: "Arrange media into playlists and define the order in which selected content should be presented.",
-  },
-  {
-    title: "Playback Scheduling",
-    text: "Plan content according to dates, time periods or campaign requirements where the configured setup supports scheduling.",
-  },
-  {
-    title: "Screen & Content Assignment",
-    text: "Map selected playlists or media to configured displays or display groups according to the deployment structure.",
-  },
-  {
-    title: "Flexible Deployment Setup",
-    text: "Plan the application around local playback or a connected content workflow depending on the project requirement.",
-  },
-  {
-    title: "Integration Planning",
-    text: "Connect selected content sources, displays or external systems where compatible technical interfaces are available.",
-  },
-];
-
 const workflowSteps = [
   {
     title: "Signage Requirement",
@@ -140,17 +113,6 @@ const workflowLayout = [
   { ...workflowSteps[3], left: "78.25%", top: "360px" },
   { ...workflowSteps[4], left: "21.75%", top: "720px" },
   { ...workflowSteps[5], left: "78.25%", top: "720px" },
-];
-
-const integrations = [
-  "Digital Displays",
-  "Media Players",
-  "Local Storage",
-  "Content Sources",
-  "External APIs",
-  "Business Systems",
-  "User Access",
-  "Cloud Services",
 ];
 
 const faqs = [
@@ -305,55 +267,7 @@ export default function SignageApplicationPage() {
       </section>
 
       {/* WHY SIGNAGE */}
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Why Signage Application
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              Create a Structured Workflow for Digital Signage Content and
-              Playback.
-            </h2>
-          </div>
-
-          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {[
-              {
-                title: "Organized Content Management",
-                text: "Keep approved signage media and campaign assets organized within one application workflow.",
-              },
-              {
-                title: "Faster Content Changes",
-                text: "Update playlists or assigned media through the application instead of rebuilding the entire playback setup.",
-              },
-              {
-                title: "Consistent Playback Structure",
-                text: "Use playlists and defined content sequences to manage how selected media is presented.",
-              },
-              {
-                title: "Flexible Deployment Planning",
-                text: "Configure the application around the displays, playback approach and management requirements of the project.",
-              },
-            ].map((item, index) => (
-              <div key={item.title} className="border-t border-black/10 pt-7">
-                <span className="text-[13px] font-semibold text-[#193175]">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-3 text-[24px] font-normal tracking-[-0.4px]">
-                  {titleCaseHeading(item.title)}
-                </h3>
-
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-black/65">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CORE FEATURES */}
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
@@ -445,59 +359,7 @@ export default function SignageApplicationPage() {
       </section>
 
       {/* STICKY FEATURES */}
-      <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-14 lg:grid-cols-[0.76fr_1.24fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Platform Capabilities
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              Practical Tools for Managing Signage Content and Playback.
-            </h2>
-
-            <p className="mt-5 max-w-150 text-[16px] font-light leading-[1.7] text-black/65">
-              BrainADZ Live Signage Application can organize media, playlists,
-              schedules and display assignments according to the required
-              signage workflow.
-            </p>
-
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={() => setIsPopupOpen(true)}
-                className="inline-flex h-14.5 min-w-56.25 items-center justify-center gap-4 rounded-full bg-[#193175] px-4 text-[13px] font-bold text-white shadow-[0_14px_45px_rgba(60,91,155,0.35)] transition duration-300 hover:bg-[#2f4a82]"
-              >
-                Discuss Your Requirement
-                <ArrowRight size={16} />
-              </button>
-            </div>
-          </div>
-
-          <div className="border-t border-black/10">
-            {features.map((item, index) => (
-              <div
-                key={item.title}
-                className="grid gap-5 border-b border-black/10 py-8 md:grid-cols-[75px_1fr]"
-              >
-                <span className="text-[14px] font-semibold text-[#193175]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <div>
-                  <h3 className="text-[26px] font-normal tracking-[-0.5px]">
-                    {titleCaseHeading(item.title)}
-                  </h3>
-
-                  <p className="mt-3 text-[15px] font-light leading-[1.75] text-black/65 md:text-[16px]">
-                    {item.text}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* WORKFLOW SECTION */}
       <section className="section-spacing relative bg-white px-5 md:px-4 lg:px-12">
@@ -652,44 +514,7 @@ export default function SignageApplicationPage() {
       </section>
 
       {/* INTEGRATIONS */}
-      <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
-        <div className="mx-auto max-w-450">
-          <div className="mb-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-            <div>
-              <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-                Integration Planning
-              </p>
 
-              <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-                Align the Application with Displays and Connected Systems.
-              </h2>
-            </div>
-
-            <p className="max-w-185 text-[16px] font-light leading-[1.7] text-black/65">
-              Integration scope can be planned around the selected display
-              hardware, media players, content sources and available technical
-              interfaces.
-            </p>
-          </div>
-
-          <div className="grid gap-y-5 md:grid-cols-4">
-            {integrations.map((item, index) => (
-              <div
-                key={item}
-                className={`flex min-h-24 items-center justify-center px-5 text-center ${
-                  index % 4 !== 3
-                    ? "md:border-r md:border-dotted md:border-[#bdbdbd]"
-                    : ""
-                }`}
-              >
-                <span className="text-[18px] font-light tracking-[-0.3px] text-[#193175]">
-                  {item}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <IndustriesSection />
 
@@ -717,55 +542,7 @@ export default function SignageApplicationPage() {
       </section>
 
       {/* WHY BRAINADZ */}
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Why BrainADZ
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              Signage Application Planning Based on Real Content and Display
-              Workflows.
-            </h2>
-          </div>
-
-          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {[
-              {
-                title: "Content Workflow Planning",
-                text: "We start with how media, playlists and screen assignments need to work in the actual deployment.",
-              },
-              {
-                title: "Display & Application Alignment",
-                text: "The application structure is planned around the selected display and playback setup.",
-              },
-              {
-                title: "Configurable Platform Structure",
-                text: "Application modules and workflows can be planned according to the content-management requirement.",
-              },
-              {
-                title: "Scope-Based Implementation Support",
-                text: "Configuration, deployment guidance and handover support are provided according to the agreed project scope.",
-              },
-            ].map((item, index) => (
-              <div key={item.title} className="border-t border-black/10 pt-7">
-                <span className="text-[13px] font-semibold text-[#193175]">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-3 text-[24px] font-normal tracking-[-0.4px]">
-                  {titleCaseHeading(item.title)}
-                </h3>
-
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-black/65">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* FAQ */}
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">

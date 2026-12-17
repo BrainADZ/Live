@@ -42,33 +42,6 @@ const departmentModules = [
   "Admin Control",
 ];
 
-const features = [
-  {
-    title: "Centralized Business Records",
-    text: "Bring relevant finance, sales, inventory, HR, procurement and operational information into one ERP structure.",
-  },
-  {
-    title: "Department-Wise Workflows",
-    text: "Configure processes, requests, activities and responsibilities around the way different departments operate.",
-  },
-  {
-    title: "Configurable User Access",
-    text: "Plan access according to teams, responsibilities and the information each user needs to view or manage.",
-  },
-  {
-    title: "Operational Dashboards & Reports",
-    text: "Create dashboards and reports using the ERP data and business indicators defined for the project.",
-  },
-  {
-    title: "Approval Workflows",
-    text: "Configure approval stages for selected purchases, requests, invoices or internal processes where required.",
-  },
-  {
-    title: "Integration Planning",
-    text: "Connect the ERP with selected business systems where suitable APIs or technical interfaces are available.",
-  },
-];
-
 const workflowSteps = [
   {
     title: "Business Process Discovery",
@@ -109,17 +82,6 @@ const workflowLayout = [
   { ...workflowSteps[3], left: "78.25%", top: "360px" },
   { ...workflowSteps[4], left: "21.75%", top: "720px" },
   { ...workflowSteps[5], left: "78.25%", top: "720px" },
-];
-
-const integrations = [
-  "CRM Systems",
-  "Accounting Tools",
-  "Payment Systems",
-  "Ecommerce Platforms",
-  "HR Systems",
-  "Inventory Systems",
-  "Reporting Tools",
-  "External APIs",
 ];
 
 const faqs = [
@@ -276,55 +238,7 @@ export default function ERPSoftwarePage() {
       </section>
 
       {/* WHY ERP */}
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Why ERP Software
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              Replace Disconnected Operational Records with a Structured
-              Business System.
-            </h2>
-          </div>
-
-          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {[
-              {
-                title: "Connected Business Records",
-                text: "Keep relevant department information in one ERP structure instead of managing every process through separate files and tools.",
-              },
-              {
-                title: "Structured Department Processes",
-                text: "Configure workflows, responsibilities and selected approval stages around the way teams operate.",
-              },
-              {
-                title: "Consistent Data Flow",
-                text: "Connect related records across departments to reduce duplicate manual tracking and disconnected information.",
-              },
-              {
-                title: "Management Reporting",
-                text: "Create dashboards and reports using the ERP data and operational indicators defined for the project.",
-              },
-            ].map((item, index) => (
-              <div key={item.title} className="border-t border-black/10 pt-7">
-                <span className="text-[13px] font-semibold text-[#193175]">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-3 text-[24px] font-normal tracking-[-0.4px]">
-                  {titleCaseHeading(item.title)}
-                </h3>
-
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-black/65">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CORE MODULES */}
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
@@ -414,59 +328,7 @@ export default function ERPSoftwarePage() {
       </section>
 
       {/* STICKY FEATURES */}
-      <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-14 lg:grid-cols-[0.76fr_1.24fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Platform Features
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              Practical ERP Capabilities for Structured Business Operations.
-            </h2>
-
-            <p className="mt-5 max-w-150 text-[16px] font-light leading-[1.7] text-black/65">
-              BrainADZ Live ERP Software can connect department records,
-              workflows, selected approvals, reports and planned integrations
-              through one business platform.
-            </p>
-
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={() => setIsPopupOpen(true)}
-                className="inline-flex h-14.5 min-w-56.25 items-center justify-center gap-4 rounded-full bg-[#193175] px-4 text-[13px] font-bold text-white shadow-[0_14px_45px_rgba(60,91,155,0.35)] transition duration-300 hover:bg-[#2f4a82]"
-              >
-                Discuss Your ERP Requirement
-                <ArrowRight size={16} />
-              </button>
-            </div>
-          </div>
-
-          <div className="border-t border-black/10">
-            {features.map((item, index) => (
-              <div
-                key={item.title}
-                className="grid gap-5 border-b border-black/10 py-8 md:grid-cols-[75px_1fr]"
-              >
-                <span className="text-[14px] font-semibold text-[#193175]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <div>
-                  <h3 className="text-[26px] font-normal tracking-[-0.5px]">
-                    {titleCaseHeading(item.title)}
-                  </h3>
-
-                  <p className="mt-3 text-[15px] font-light leading-[1.75] text-black/65 md:text-[16px]">
-                    {item.text}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* WORKFLOW SECTION */}
       <section className="section-spacing relative bg-white px-5 md:px-4 lg:px-12">
@@ -621,44 +483,7 @@ export default function ERPSoftwarePage() {
       </section>
 
       {/* INTEGRATIONS */}
-      <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
-        <div className="mx-auto max-w-450">
-          <div className="mb-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-            <div>
-              <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-                Integration Planning
-              </p>
 
-              <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-                Connect ERP with Selected Business Systems.
-              </h2>
-            </div>
-
-            <p className="max-w-185 text-[16px] font-light leading-[1.7] text-black/65">
-              Integration scope can be planned according to the systems already
-              in use and the APIs or technical interfaces available for
-              connection.
-            </p>
-          </div>
-
-          <div className="grid gap-y-5 md:grid-cols-4">
-            {integrations.map((item, index) => (
-              <div
-                key={item}
-                className={`flex min-h-24 items-center justify-center px-5 text-center ${
-                  index % 4 !== 3
-                    ? "md:border-r md:border-dotted md:border-[#bdbdbd]"
-                    : ""
-                }`}
-              >
-                <span className="text-[18px] font-light tracking-[-0.3px] text-[#193175]">
-                  {item}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <IndustriesSection />
 
@@ -687,54 +512,7 @@ export default function ERPSoftwarePage() {
       </section>
 
       {/* WHY BRAINADZ */}
-      <section className="section-spacing bg-[#f6f8fc] px-5 md:px-4 lg:px-12">
-        <div className="mx-auto grid max-w-450 gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#193175]">
-              Why BrainADZ
-            </p>
 
-            <h2 className="text-[34px] font-normal leading-[1.15] tracking-[-1px] md:text-[46px]">
-              ERP Planning Based on Real Department and Operational Workflows.
-            </h2>
-          </div>
-
-          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {[
-              {
-                title: "Process-First Planning",
-                text: "We start with how departments, approvals and records currently move through the business.",
-              },
-              {
-                title: "Configurable Module Structure",
-                text: "Modules and data fields can be planned around the processes and information included in the project.",
-              },
-              {
-                title: "Integration Planning",
-                text: "Connections with selected business systems are reviewed according to the available technical interfaces.",
-              },
-              {
-                title: "Scope-Based Implementation Support",
-                text: "Configuration, deployment guidance and handover support are provided according to the agreed project scope.",
-              },
-            ].map((item, index) => (
-              <div key={item.title} className="border-t border-black/10 pt-7">
-                <span className="text-[13px] font-semibold text-[#193175]">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-3 text-[24px] font-normal tracking-[-0.4px]">
-                  {titleCaseHeading(item.title)}
-                </h3>
-
-                <p className="mt-3 text-[15px] font-light leading-[1.7] text-black/65">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* FAQ */}
       <section className="section-spacing bg-white px-5 md:px-4 lg:px-12">
