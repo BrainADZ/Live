@@ -5,10 +5,9 @@ import BlogSection from "@/components/home/Blog";
 import BrandCarousel from "@/components/home/BrandCarousel";
 import CtaSection from "@/components/home/CTA";
 import HeroVideo from "@/components/home/HeroVideo";
-import IndustriesSection from "@/components/home/Industries";
+import IndustriesEnquiry from "@/components/home/IndustriesEnquiry";
 import InsideBadzSection from "@/components/home/InsideBadz";
 import NewsSection from "@/components/home/News";
-import OurSoftware from "@/components/home/Software";
 import ProductSection from "@/components/home/Product";
 import ServiceSection from "@/components/home/Service";
 import StatsSection from "@/components/home/Stats";
@@ -29,7 +28,7 @@ export default async function Home() {
       <Software />
       <ProductSection />
       <BrandCarousel />
-      <IndustriesSection />
+      <IndustriesEnquiry />
       <InsideBadzSection />
       <div className="minimal-scroll-reveal">
         <StatsSection />
