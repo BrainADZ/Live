@@ -134,7 +134,7 @@ export default function ProductLandingPage({
       <div id="numbers-that-matter">
         <SmartBoardStats />
       </div>
-      <section id="product-video" className={`${layout.container} py-20`}>
+      {/* <section id="product-video" className={`${layout.container} py-20`}>
         <div className="mb-4 flex items-center gap-3">
           <span className="h-px w-10 bg-[#193175]" />
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#193175]">
@@ -156,7 +156,7 @@ export default function ProductLandingPage({
             </p>
           </div>
         </div>
-      </section>
+      </section> */}
       <KioskProducts
         title={title}
         description={description}
