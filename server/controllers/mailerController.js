@@ -267,6 +267,7 @@ const sendEnquireNow = async (req, res) => {
       email,
       phone,
       company,
+      location,
       solution,
       service,
       message,
@@ -277,6 +278,14 @@ const sendEnquireNow = async (req, res) => {
     /* =====================================================
        REQUIRED FIELDS
     ===================================================== */
+
+    const city = typeof location === "string" ? location.trim() : "";
+    if (!city || city.length > 200) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter your city or area (up to 200 characters).",
+      });
+    }
 
     if (!name || !email || !phone) {
       return res.status(400).json({
@@ -348,6 +357,7 @@ const sendEnquireNow = async (req, res) => {
       rawEmail,
       normalizedPhone,
       company,
+      city,
       solution,
       service,
       message,
@@ -384,6 +394,7 @@ const sendEnquireNow = async (req, res) => {
       email: rawEmail.toLowerCase(),
       phone: `+91 ${normalizedPhone}`,
       company: String(company || "").trim().slice(0, 200),
+      location: city,
       serviceCategory: String(solution || "").trim().slice(0, 160),
       service: String(service || "").trim().slice(0, 240),
       message: String(message || "").trim().slice(0, 10000),
@@ -778,6 +789,13 @@ const sendEnquireNow = async (req, res) => {
                   icon: EMAIL_ASSETS.companyIcon,
                   label: "Company:",
                   value: safeCompany,
+                })}
+
+
+                ${createDetailRow({
+                  icon: EMAIL_ASSETS.pageUrlIcon,
+                  label: "Location:",
+                  value: escapeHtml(city),
                 })}
 
 

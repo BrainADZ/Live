@@ -36,6 +36,7 @@ export default function SmartBoardEnquiryForm({
         body: JSON.stringify({
           name: String(data.get("name") || "").trim(),
           company: String(data.get("company") || "").trim(),
+          location: String(data.get("location") || "").trim(),
           phone: String(data.get("phone") || "").trim(),
           email: String(data.get("email") || "").trim(),
           solution: "Digital Signage Products",
@@ -139,12 +140,21 @@ export default function SmartBoardEnquiryForm({
           maxLength={254}
           required
         />
+        <input
+          className={field}
+          name="location"
+          aria-label="Location"
+          placeholder="Your location (city / area)"
+          autoComplete="address-level2"
+          maxLength={200}
+          required
+        />
         <label className="sr-only" htmlFor={`${id || "popup"}-requirement`}>
           Requirement
         </label>
         <select
           id={`${id || "popup"}-requirement`}
-          className={`${field} sm:col-span-2`}
+          className={field}
           name="requirement"
           defaultValue=""
           required

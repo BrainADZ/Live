@@ -158,6 +158,7 @@ test("existing enquiry emails and Live CRM delivery share the same submission", 
     email: "visitor@example.test",
     phone: "9876543210",
     company: "Example & Co",
+    location: "Delhi & NCR",
     solution: "Software Platforms",
     service: "ERP",
     message: "Need inventory & accounts",
@@ -168,6 +169,8 @@ test("existing enquiry emails and Live CRM delivery share the same submission", 
   assert.equal(mail.length, 1);
   assert.equal(queued.length, 1);
   assert.equal(queued[0].company, fields.company);
+  assert.equal(queued[0].location, fields.location);
+  assert.match(mail[0].html, /Delhi &amp; NCR/);
   assert.equal(queued[0].serviceCategory, fields.solution);
   assert.equal(queued[0].message, fields.message);
   assert.equal(queued[0].phone, "+91 9876543210");
@@ -189,5 +192,6 @@ test("existing enquiry emails and Live CRM delivery share the same submission", 
   assert.equal(queued.at(-1).requestId, requestId);
   const before = queued.length;
   assert.equal((await submit({ ...fields, phone: "invalid" })).code, 400);
+  assert.equal((await submit({ ...fields, location: "   " })).code, 400);
   assert.equal(queued.length, before);
 });

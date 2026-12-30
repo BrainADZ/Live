@@ -47,11 +47,11 @@ export default function ProductEnquiryForm({
           email: String(data.get("email") || "").trim(),
           phone: String(data.get("phone") || "").trim(),
           company: String(data.get("company") || "").trim(),
+          location: String(data.get("location") || "").trim(),
           solution: "Digital Signage Products",
           service: product,
           message: [
             ...(productVariant ? [`Product variant: ${productVariant}`] : []),
-            `Location: ${String(data.get("location") || "").trim()}`,
             `Company size: ${String(data.get("companySize") || "").trim()}`,
             `Requirements: ${String(data.get("message") || "").trim()}`,
           ].join("\n"),
@@ -144,6 +144,7 @@ export default function ProductEnquiryForm({
           <MapPin size={19} className={iconClass} />
           <input
             name="location"
+            autoComplete="address-level2"
             required
             maxLength={200}
             placeholder="Your location (city / area)"

@@ -111,6 +111,7 @@ export default function PopupForm({
       email: formData.get("email"),
       phone: `+91 ${phoneNumber}`,
       company: formData.get("company"),
+      location: String(formData.get("location") || "").trim(),
       solution: selectedCategory,
       service: selectedService,
       message: formData.get("message"),
@@ -446,6 +447,19 @@ export default function PopupForm({
                 className="h-13 w-full rounded-xl border border-[#dfe6f1] bg-[#f8faff] px-4 text-[14px] font-light text-[#262626] outline-none transition placeholder:text-[#8d8d8d] focus:border-[#193175] focus:bg-white focus:shadow-[0_0_0_4px_rgba(60,91,155,0.08)]"
               />
             </div>
+
+            <label className="md:col-span-2">
+              <span className="mb-2 block text-[13px] font-light text-[#525252]">Location *</span>
+              <input
+                name="location"
+                type="text"
+                autoComplete="address-level2"
+                maxLength={200}
+                required
+                placeholder="Your location (city / area)"
+                className="h-13 w-full rounded-xl border border-[#dfe6f1] bg-[#f8faff] px-4 text-[14px] font-light text-[#262626] outline-none transition placeholder:text-[#8d8d8d] focus:border-[#193175] focus:bg-white focus:shadow-[0_0_0_4px_rgba(60,91,155,0.08)]"
+              />
+            </label>
 
             <div>
               <label className="mb-2 block text-[13px] font-light text-[#525252]">

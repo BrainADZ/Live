@@ -195,6 +195,7 @@ export default function ContactPage() {
       email: formData.get("email"),
       phone: formData.get("phone"),
       company: formData.get("company"),
+      location: String(formData.get("location") || "").trim(),
       solution: selectedCategory || "Contact Page Enquiry",
       service: selectedService || "General Enquiry",
       message: formData.get("message"),
@@ -494,6 +495,19 @@ export default function ContactPage() {
                     className="h-13.5 w-full rounded-md border border-[#dfe6f1] bg-[#f8faff] px-4 text-[15px] font-light text-[#262626] outline-none transition placeholder:text-[#8d8d8d] focus:border-[#193175] focus:bg-white"
                   />
                 </div>
+
+                <label className="md:col-span-2">
+                  <span className="mb-2 block text-[14px] font-light text-[#525252]">Location *</span>
+                  <input
+                    name="location"
+                    type="text"
+                    autoComplete="address-level2"
+                    maxLength={200}
+                    required
+                    placeholder="Your location (city / area)"
+                    className="h-13.5 w-full rounded-md border border-[#dfe6f1] bg-[#f8faff] px-4 text-[15px] font-light text-[#262626] outline-none transition placeholder:text-[#8d8d8d] focus:border-[#193175] focus:bg-white"
+                  />
+                </label>
 
                 {/* AREA OF INTEREST */}
 

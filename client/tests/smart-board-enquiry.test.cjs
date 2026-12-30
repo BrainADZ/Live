@@ -88,7 +88,7 @@ function setup({ rejectRecipient = false, thirdRecipient = "social@example.test"
 }
 
 const fields = {
-  name: "Teacher <One>", company: "Example School", phone: "9876543210",
+  name: "Teacher <One>", company: "Example School", location: "New Delhi", phone: "9876543210",
   email: "teacher@example.test", requirement: "School", message: "Need two boards",
 };
 
@@ -100,7 +100,7 @@ test("smart board enquiry emails all three configured recipients with the page's
   assert.equal(flow.sent.length, 1);
   assert.equal(flow.sent[0].to, "sales@example.test, marketing@example.test, social@example.test");
   assert.equal(flow.sent[0].replyTo, fields.email);
-  for (const detail of ["Teacher &lt;One&gt;", fields.company, fields.email,
+  for (const detail of ["Teacher &lt;One&gt;", fields.company, fields.location, fields.email,
     fields.phone, "Smart Board for Teaching", "Requirement: School", fields.message,
     "https://brainadzlive.com/smart-board-for-teaching"]) {
     assert.ok(flow.sent[0].html.includes(detail), detail);
