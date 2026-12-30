@@ -53,7 +53,7 @@ export default function SmartBoardEnquiryForm({
         throw new Error(
           result.message || "Enquiry submit nahi ho payi. Dobara try karein."
         );
-      window.location.assign("/smart-board-for-teaching-landing/thank-you");
+      window.location.assign("/smart-board-for-teaching/thank-you");
     } catch (cause) {
       setError(
         cause instanceof Error

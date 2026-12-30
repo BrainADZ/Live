@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "D-Model Floor Mount Digital Kiosk | BrainADZ Live",
   description:
     "Freestanding digital signage for promotions and business information.",
-  alternates: { canonical: "/d-model-floor-mount-digital-kiosk-landing" },
+  alternates: { canonical: "/d-model-floor-mount-digital-kiosk" },
 };
 export default function Page() {
   return (
@@ -13,7 +13,7 @@ export default function Page() {
       description="Share promotional videos, images, launches and business information on a professional freestanding display in customer-facing spaces."
       image="/overview/d-model-standee1.webp"
       heroImage="/hero/d-type.webp"
-      thankYouHref="/d-model-floor-mount-digital-kiosk-landing/thank-you"
+      thankYouHref="/d-model-floor-mount-digital-kiosk/thank-you"
       applications={[
         "Retail spaces",
         "Reception areas",

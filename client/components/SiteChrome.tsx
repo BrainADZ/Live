@@ -20,10 +20,10 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
     pathname === "/smart-board-for-teaching/thank-you" ||
     pathname === "/smart-board-for-teaching-landing" ||
     pathname === "/smart-board-for-teaching-landing/thank-you" ||
-    pathname === "/d-model-floor-mount-digital-kiosk-landing" ||
-    pathname === "/d-model-floor-mount-digital-kiosk-landing/thank-you" ||
-    pathname === "/self-ordering-kiosk-landing" ||
-    pathname === "/self-ordering-kiosk-landing/thank-you";
+    pathname === "/d-model-floor-mount-digital-kiosk" ||
+    pathname === "/d-model-floor-mount-digital-kiosk/thank-you" ||
+    pathname === "/self-ordering-kiosk" ||
+    pathname === "/self-ordering-kiosk/thank-you";
   if (isLanding) return <>{children}</>;
   return (
     <>

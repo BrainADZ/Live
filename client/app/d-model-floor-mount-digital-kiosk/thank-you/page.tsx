@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Thank You | D-Model Floor Mount Digital Kiosk",
   robots: { index: false, follow: false },
   alternates: {
-    canonical: "/d-model-floor-mount-digital-kiosk-landing/thank-you",
+    canonical: "/d-model-floor-mount-digital-kiosk/thank-you",
   },
 };
 
@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <ProductThankYou
       productName="D-Model Floor Mount Digital Kiosk"
-      returnHref="/d-model-floor-mount-digital-kiosk-landing"
+      returnHref="/d-model-floor-mount-digital-kiosk"
       illustrationSrc="/thankyou-page/D-Model%20Thank%20You.webp"
       showOverlayText={false}
     />

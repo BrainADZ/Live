@@ -1,10 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    // Some browsers have cached the previous permanent redirect to -landing.
+    // Serve those requests directly to avoid a redirect loop.
+    return [
+      { source: "/smart-board-for-teaching-landing/:path*", destination: "/smart-board-for-teaching/:path*" },
+    ];
+  },
   async redirects() {
     return [
-      { source: "/smart-board-for-teaching", destination: "/smart-board-for-teaching-landing", permanent: true },
-      { source: "/smart-board-for-teaching/thank-you", destination: "/smart-board-for-teaching-landing/thank-you", permanent: true },
+      { source: "/d-model-floor-mount-digital-kiosk-landing/:path*", destination: "/d-model-floor-mount-digital-kiosk/:path*", permanent: true },
+      { source: "/self-ordering-kiosk-landing/:path*", destination: "/self-ordering-kiosk/:path*", permanent: true },
       { source: "/contact", destination: "/contact-us", permanent: true },
       { source: "/about", destination: "/about-us", permanent: true },
       {

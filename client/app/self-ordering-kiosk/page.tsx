@@ -3,7 +3,7 @@ import ProductLandingPage from "@/components/ProductLandingPage";
 export const metadata: Metadata = {
   title: "Self Ordering Kiosk | BrainADZ Live",
   description: "A guided self-service ordering experience for customers.",
-  alternates: { canonical: "/self-ordering-kiosk-landing" },
+  alternates: { canonical: "/self-ordering-kiosk" },
 };
 export default function Page() {
   return (
@@ -12,7 +12,7 @@ export default function Page() {
       description="Let customers browse items, select options, review orders and complete a guided ordering journey on one digital interface."
       image="/overview/self-ordering-kiosk.webp"
       heroImage="/hero/self-ordering.webp"
-      thankYouHref="/self-ordering-kiosk-landing/thank-you"
+      thankYouHref="/self-ordering-kiosk/thank-you"
       applications={[
         "Restaurants",
         "Cafes",

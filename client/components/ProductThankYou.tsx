@@ -1,9 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-"use client";
-
-import { useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   FaFacebookF,
   FaInstagram,
@@ -45,13 +41,6 @@ export default function ProductThankYou({
   illustrationSrc?: string;
   showOverlayText?: boolean;
 }) {
-  const router = useRouter();
-
-  useEffect(() => {
-    const timeout = window.setTimeout(() => router.replace("/"), 5000);
-    return () => window.clearTimeout(timeout);
-  }, [router]);
-
   return (
     <main className="flex min-h-dvh flex-col bg-[radial-gradient(circle_at_50%_100%,#eef5ff_0%,#fff_60%)] text-center text-[#17243b]">
       <header className="w-full shrink-0 border-b border-slate-200 bg-white">
